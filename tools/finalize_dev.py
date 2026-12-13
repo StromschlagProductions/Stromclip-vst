@@ -1,4 +1,5 @@
 """Repackage tested CI bytes as persistent DEV downloads, without rebuilding DSP."""
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -34,7 +35,7 @@ with zipfile.ZipFile(artifacts / source_name) as source, zipfile.ZipFile(artifac
     with zipfile.ZipFile(downloads / binary_name, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as output:
         for entry in binary.infolist():
             if entry.filename not in notices:
-                output.writestr(entry, binary.read(entry.filename))
+                output.writestr(copy.copy(entry), binary.read(entry.filename))
         for name, data in notices.items():
             output.writestr(name, data)
     for name in ['TESTPROTOKOLL.md', 'BUILDINFO.json', 'STROMCLIP-0.1-DEV.png']:
@@ -42,6 +43,8 @@ with zipfile.ZipFile(artifacts / source_name) as source, zipfile.ZipFile(artifac
     plugin_path = 'STROMCLIP.vst3/Contents/x86_64-win/STROMCLIP.vst3'
     plugin_hash = hashlib.sha256(binary.read(plugin_path)).hexdigest()
     with zipfile.ZipFile(downloads / binary_name) as result:
+        if result.testzip():
+            raise RuntimeError('Corrupt finalized archive')
         if hashlib.sha256(result.read(plugin_path)).hexdigest() != plugin_hash:
             raise RuntimeError('Plugin binary changed during packaging')
     info['plugin_sha256'] = plugin_hash
