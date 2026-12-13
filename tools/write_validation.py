@@ -3,9 +3,10 @@ import hashlib,json,os,pathlib,subprocess
 root=pathlib.Path(__file__).resolve().parents[1]
 commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
 run='https://github.com/'+os.environ.get('GITHUB_REPOSITORY','StromschlagProductions/Stromclip-vst')+'/actions/runs/'+os.environ['GITHUB_RUN_ID']
-info={'product':'Stromclip','version':'0.2.0','channel':'DEV','commit':commit,'validation_run':run,'platform':'Windows x64 VST3','juce_commit':'f72bad64d29715216226685810c5196bd0d79d77','dsp_sha256':hashlib.sha256((root/'Source/Clipper.h').read_bytes().replace(b'\r\n',b'\n')).hexdigest()}
+info={'product':'Stromclip','version':'1.0.0','channel':'stable','commit':commit,'validation_run':run,'platform':'Windows x64 VST3','juce_commit':'f72bad64d29715216226685810c5196bd0d79d77','dsp_sha256':hashlib.sha256((root/'Source/Clipper.h').read_bytes().replace(b'\r\n',b'\n')).hexdigest()}
+info['plugin_sha256']=hashlib.sha256((root/'build/Stromclip_artefacts/Release/VST3/Stromclip.vst3/Contents/x86_64-win/Stromclip.vst3').read_bytes()).hexdigest()
 (root/'docs/BUILDINFO.json').write_text(json.dumps(info,indent=2)+'\n',encoding='utf-8')
-(root/'docs/TESTPROTOKOLL.md').write_text(f'''# Testprotokoll · Stromclip 0.2 DEV
+(root/'docs/TESTPROTOKOLL.md').write_text(f'''# Testprotokoll · Stromclip 1.0
 
 Geprüfter nativer Build `{commit}` · [Windows-CI]({run}).
 
@@ -25,7 +26,8 @@ Geprüfter nativer Build `{commit}` · [Windows-CI]({run}).
 | Beschriftungen / Layout | Echte Schriftmaße und sichtbare Grenzen auf Abschneiden und Überlappungen geprüft, Ceiling −24/−6/0 dBFS |
 | Screenshots | Echter Editor bei 75/100/125/150/200 %, zusätzlich Standardgröße mit 2× Pixeldichte |
 | Bildschirm-/DPI-Verhalten | Logische JUCE-Koordinaten, proportionale Inhalts-Transformation; restaurierte Größe auf Arbeitsfläche begrenzt |
-| Linux ASan/UBSan | Separater CI-Lauf; Rohprotokolle und Status im verlinkten Workflow |
+| Linux ASan/UBSan | Separater CI-Job; Release-Gate verlangt dessen Erfolg |
+| Linux nativer Prozessor und pluginval Strictness 8 | Separater nativer CI-Job; Release-Gate verlangt dessen Erfolg |
 
 ## Unveränderte Audioverarbeitung und Kompatibilität
 
@@ -37,11 +39,13 @@ VST3-CIDs: `ABCDEF019182FAEB5374726D5374636C` und `ABCDEF011234ABCD5374726D53746
 
 ## GUI und Grenzen der Prüfungen
 
+Release-Korrektur: gemeinsamer Header-Bezug y=67,5 für Logo, Produktsymbol, Titel und Statusfeld. Gemeinsames Feld live::ZeroLatencyBadge, Inhalt und Farben unverändert. GUI-Fußzeile 1.0; keine DEV-Kennzeichnung. Stromclip 1.0 ist GUI-Referenz für Stromvoice, Stromspacer und Stromfinal.
+
 660 × 660 statt 900 × 660: 26,7 % schmaler, Standardhöhe unverändert. Neu angeordnete Elemente, keine horizontale Stauchung. Funktionale Labels überwiegend 14–15 statt 10–12 px, numerische Reglerwerte 18 px, Reset 18 px. Skalierung 75–200 % und OS-/Host-HiDPI kombinierbar. Der Editor selbst behält die Host-Transformation; nur seine eigene Inhaltsfläche wird skaliert.
 
 Screenshots sind echte Komponenten-Renderings mit einem synthetischen Testsignal (+6 dB Input / −6 dBFS Ceiling). Sie zeigen keine reale Studio-One-Sitzung. Schrift- und Vektorelemente werden in Zielauflösung gezeichnet; die unveränderte Original-Logo-PNG behält ihre ursprüngliche Rasterauflösung. Screen-Fitting ist automatisiert für 1366×768, 1280×720 und 3840×2160 logische Arbeitsflächen geprüft. Zusätzlich besteht der vollständige lokale Prozessortest auf einer virtuellen Arbeitsfläche von 1024×540 mit auf 495 px angepasstem Standardfenster und Größen-Recall. Ein tatsächlicher Monitorwechsel unter Studio One wurde nicht simuliert.
 
-Der Benutzer bestätigt den erfolgreichen praktischen Studio-One-Pro-8-Test von **0.1 DEV**. Eine eigene zusätzliche manuelle Sitzung mit **0.2 DEV**, insbesondere Projekt-Wiedererkennung im Zielhost, wurde nicht durchgeführt. Technische Rückwärtskompatibilität ist über IDs und Legacy-Recall geprüft. Allokations-Hooks erfassen normale C++-Heapzugriffe, keine vollständigen Betriebssystemaufrufe. Keine True-Peak-Garantie.
+Der Benutzer bestätigt den erfolgreichen praktischen Studio-One-Pro-8-Test von **0.1 DEV**. Eine eigene zusätzliche manuelle Sitzung mit **1.0**, insbesondere Projekt-Wiedererkennung im Zielhost, wurde nicht durchgeführt. Technische Rückwärtskompatibilität ist über IDs und Legacy-Recall geprüft. Allokations-Hooks erfassen normale C++-Heapzugriffe, keine vollständigen Betriebssystemaufrufe. Keine True-Peak-Garantie.
 
-Keine offizielle Veröffentlichung, keine Release-Tags, keine Änderung der Homepage oder des bestehenden Bundles.
+Die Veröffentlichung wird erst nach erfolgreichem Abschluss aller drei CI-Jobs freigegeben. Homepage und bestehendes Bundle bleiben unverändert.
 ''',encoding='utf-8')

@@ -10,7 +10,7 @@ Nur lesend untersuchte Referenz-Checkouts von StromschlagProductions:
 
 Quelle des unveränderten Herstellerlogos: `Gale-vst/docs/logo-dunkel.png`. Gleiche Originalmarke in Tumult vorhanden. Die GUI-Themes der alten Plugins verwenden Grün/Orange; LIVE SERIES erhält entsprechend Auftrag eine eigene Gold-Palette. Keine Quelldatei der bestehenden DSPs kopiert. GClip ist funktionale Inspiration, keine Codequelle.
 
-Die Referenzprojekte enthalten keine eindeutige eigene Haupt-Lizenzdatei. Daraus wird keine fremde Lizenz abgeleitet. Neuer Stromclip-Code wird für diese DEV-Fassung unter AGPL-3.0 bereitgestellt, passend zum verwendeten JUCE-Open-Source-Modell. Fremde Marken- und Iconrechte bleiben separat dokumentiert. Vor einer späteren anders lizenzierten Veröffentlichung ist die JUCE-Lizenz zu klären.
+Die Referenzprojekte enthalten keine eindeutige eigene Haupt-Lizenzdatei. Daraus wird keine fremde Lizenz abgeleitet. Neuer Stromclip-Code wird für dieses Projekt unter AGPL-3.0 bereitgestellt, passend zum verwendeten JUCE-Open-Source-Modell. Fremde Marken- und Iconrechte bleiben separat dokumentiert. Vor einer späteren anders lizenzierten Veröffentlichung ist die JUCE-Lizenz zu klären.
 
 Übernommene Entwicklungspraxis: Hersteller durchgängig Stromschlag Audio; Renderer bildet echte GUI ab; Build-Erfolg ist kein Hörtest; 0 gemeldete Samples ersetzen keine Impulsmessung; pluginval muss mit Exitcode und Erfolgstext abgeschlossen sein. Windows-Binärpaket und Host-Sitzung werden getrennt bewertet.
 
@@ -20,3 +20,8 @@ Abweichungen vom bisherigen öffentlichen Versionsschema: numerische Buildversio
 ## Ergänzung 0.2 DEV
 
 Gale und Tumult skalieren eine gemeinsame Inhaltsfläche per AffineTransform, verwenden einen JUCE-Resize-Griff mit festem Aspekt und speichern uiW/uiH im Plugin-Zustand. Stromclip übernimmt dieses Muster mit kompakterer 660er-Grundfläche, sichtbarem Griff, 75–200 % und Bildschirm-Fitting. Die abgenommene DSP-Datei und der eigentliche Audio-Wrapper bleiben hashgleich. Numerische Buildversion jetzt 0.2.0; DEV-Arbeit im Branch dev/0.2, keine offizielle Veröffentlichung.
+
+
+## Abschluss 1.0
+
+Stromclip v1.0 ist die gemeinsame GUI-Referenz der vier Produkte Stromclip, Stromvoice, Stromspacer und Stromfinal. Die bestehenden GUI-Bausteine bleiben erhalten; hinzu kommt nur das wiederverwendbare Zero-Latency-Statusfeld mit gemeinsamer Mittelachse. Produktquellstand, Nachweise und Assets werden über den unveränderlichen Release-Tag und den zugehörigen nativen Build verknüpft. Historische Nachweise liegen unter docs/history/ und in den bisherigen Entwicklungsbranches.

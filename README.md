@@ -1,19 +1,21 @@
-# Stromclip 0.2 DEV
+# Stromclip 1.0
 
 **Stromschlag Audio · LIVE SERIES**  
 ZERO LATENCY · INTELLIGENT PROCESSING · SIMPLE CONTROL
 
-Digitaler Hard Clipper für Windows x64 · VST3. Die Audioverarbeitung aus 0.1 ist funktional abgenommen und **unverändert**. Neu in 0.2: 26,7 % schmaleres Standardfenster, größere Beschriftungen, freies proportionales Vergrößern und Verkleinern am sichtbaren Resize-Griff und gespeicherte Fenstergröße. Der Name in DAW, VST3 und Download lautet **Stromclip**; der gestalterische GUI-Titel bleibt STROMCLIP.
+Digitaler Hard Clipper für Windows x64 · VST3. **0 Samples tatsächliche und gemeldete Zusatzlatenz.** Die abgenommene Audioverarbeitung bleibt unverändert. Kompakte 660×660-Oberfläche, große Beschriftungen, stufenlos proportional skalierbar von 75–200 % und gespeicherte Fenstergröße. Logo, Produkttitel, Produktsymbol und Statusfeld liegen auf einer gemeinsamen Mittelachse.
 
-![Stromclip – Standardgröße](docs/Stromclip-0.2-DEV-100.png)
+![Stromclip 1.0 – nativer Windows-Editor](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-100.png)
 
-## DEV-Downloads
+## Offizielle Downloads
 
-- [Windows x64 VST3](https://raw.githubusercontent.com/StromschlagProductions/Stromclip-vst/dev/0.2/downloads/Stromclip-0.2-DEV-Windows-x64-VST3.zip)
-- [Vollständiger Quellcode inklusive JUCE](https://raw.githubusercontent.com/StromschlagProductions/Stromclip-vst/dev/0.2/downloads/Stromclip-0.2-DEV-Source.zip)
-- [SHA256-Prüfsummen](downloads/SHA256SUMS.txt)
+- [Stromclip 1.0 Release](https://github.com/StromschlagProductions/Stromclip-vst/releases/tag/v1.0)
+- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-Windows-x64-VST3.zip)
+- [Vollständiger Quellcode inklusive JUCE](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-Source.zip)
+- [SHA256-Prüfsummen](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/SHA256SUMS.txt)
+- [Testprotokoll](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-Testprotokoll.md) · [Geprüfter Buildstand](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-BUILDINFO.json)
 
-Entwicklungspakete im Repository, keine offiziellen Releases. Die ältere 0.1 bleibt im bisherigen Branch und als Download erhalten. [Buildstand](docs/BUILDINFO.json) · [Testprotokoll](docs/TESTPROTOKOLL.md).
+Maßgeblich ist der unveränderliche Tag [v1.0](https://github.com/StromschlagProductions/Stromclip-vst/tree/v1.0). Der administrative Standardbranch kann mit der derzeitigen Integration nicht geändert werden und enthält gegebenenfalls noch einen älteren Entwicklungsstand. Frühere Pakete und Entwicklungsbranches bleiben erhalten.
 
 ## Installation und bestehende Projekte
 
@@ -34,9 +36,9 @@ Kein Lookahead, Oversampling, Soft Clipping, Attack/Release oder automatischer G
 
 ## Echte Editor-Screenshots
 
-[75 % / Minimum](docs/Stromclip-0.2-DEV-75.png) · [100 % / Standard](docs/Stromclip-0.2-DEV-100.png) · [125 %](docs/Stromclip-0.2-DEV-125.png) · [150 %](docs/Stromclip-0.2-DEV-150.png) · [200 % / Maximum](docs/Stromclip-0.2-DEV-200.png) · [Standard mit 2× Pixeldichte](docs/Stromclip-0.2-DEV-100-HiDPI.png).
+[75 % / Minimum](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-75.png) · [100 % / Standard](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-100.png) · [125 %](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-125.png) · [150 %](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-150.png) · [200 % / Maximum](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-200.png) · [Standard mit 2× Pixeldichte](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-100-HiDPI.png).
 
-Gerendert aus dem tatsächlichen Plugin-Editor, synthetisches Testsignal, Input +6 dB / Ceiling −6 dBFS. Keine nachgezeichneten Mockups.
+Gerendert aus dem tatsächlichen nativen Windows-Release-Editor mit synthetischem Testsignal, Input +6 dB / Ceiling −6 dBFS. Keine nachgezeichneten Mockups. Weitere Produktbilder dürfen nur aus dem zugehörigen Editorstand entstehen.
 
 ## Bauen und prüfen
 
@@ -59,8 +61,8 @@ cmake --build build-dsp
 ctest --test-dir build-dsp --output-on-failure -V
 ```
 
-CI: nativer Windows-Build, DSP-/Prozessor-/GUI-Tests, pluginval Strictness 8, sechs echte GUI-Aufnahmen und separate Linux-Sanitizer-Tests. Kompatibilitätsprüfung schützt den abgenommenen DSP, Audio-Wrapper, Original-Logo und die alten IDs. DEV-Paketierung erzeugt keine Releases oder Tags.
+CI: native Windows-/Linux-Builds, DSP-/Prozessor-/GUI-Tests, pluginval Strictness 8 auf beiden Plattformen, sechs echte Windows-GUI-Aufnahmen und separate ASan-/UBSan-Tests. Kompatibilitätsprüfung schützt den abgenommenen DSP, Audio-Wrapper, Original-Logo und die alten IDs. Die Veröffentlichung ist separat und ausdrücklich freigegeben; ihr Gate verlangt drei vollständig erfolgreiche CI-Jobs desselben Produkt-Commits.
 
-[Technik](docs/TECHNIK.md) · [LIVE SERIES Designsystem 1.1](docs/LIVE-SERIES-DESIGN.md) · [Grundlagen](docs/GRUNDLAGEN.md) · [Lizenzhinweise](THIRD_PARTY.md).
+[Technik](docs/TECHNIK.md) · [LIVE SERIES Referenzstandard](docs/LIVE-SERIES-DESIGN.md) · [GUI-Wiederverwendung](docs/LIVE-SERIES-GUI-REUSE.md) · [Grundlagen](docs/GRUNDLAGEN.md) · [Lizenzhinweise](THIRD_PARTY.md).
 
-0.1 wurde nach Rückmeldung des Auftraggebers erfolgreich in Studio One Pro 8 praktisch getestet. Für 0.2 werden die automatisierten Nachweise gesondert dokumentiert; eine eigene zusätzliche Studio-One-Sitzung wird nicht behauptet. Keine Homepage- oder Bundle-Änderung.
+0.1 wurde nach Rückmeldung des Auftraggebers erfolgreich in Studio One Pro 8 praktisch getestet. Für 1.0 werden die automatisierten Nachweise gesondert dokumentiert; eine eigene zusätzliche Studio-One-Sitzung wird nicht behauptet. Keine Homepage- oder Bundle-Änderung.

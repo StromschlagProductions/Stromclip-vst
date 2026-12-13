@@ -1,4 +1,4 @@
-# Technische Dokumentation · Stromclip 0.2 DEV
+# Technische Dokumentation · Stromclip 1.0
 
 ## Signalweg und Genauigkeit
 
@@ -28,10 +28,10 @@ Der JUCE-APVTS-Zustand verwendet `STROMCLIP_STATE` und Schema 1. Vor dem Recall 
 
 ## Plattformen
 
-C++17/JUCE 8.0.9, Windows x64 VST3 als erstes Ziel. Statische MSVC-Laufzeit. Quellarchitektur und DSP sind auf Linux/macOS ausgelegt; ausgelieferte DEV-Binärdatei ist ausschließlich Windows. Portierung bedeutet zusätzliche native Builds und Hosttests, keine andere DSP-Logik.
+C++17/JUCE 8.0.9, Windows x64 VST3 als erstes Ziel. Statische MSVC-Laufzeit. Quellarchitektur und DSP sind auf Linux/macOS ausgelegt; ausgelieferte Binärdatei ist ausschließlich Windows. Portierung bedeutet zusätzliche native Builds und Hosttests, keine andere DSP-Logik.
 
 
-## GUI-Skalierung und Wiederherstellung (0.2)
+## GUI-Skalierung und Wiederherstellung
 
 Standard 660 × 660 logische Pixel, zulässige Skalierung 75–200 % (495–1320). Ein sichtbarer goldgrauer JUCE-Resize-Griff verändert die Größe kontinuierlich. Der Bounds-Constrainer hält das Seitenverhältnis 1:1. Alle eigenen grafischen Elemente und Eingabekomponenten liegen auf einer 660er-Inhaltsfläche, die gemeinsam mit einem gleichmäßigen AffineTransform skaliert wird. Die Host-/HiDPI-Transformation des Editors bleibt unangetastet. Der native Resize-Griff bleibt als gut treffbares Host-Bedienelement in logischer Standardgröße.
 
@@ -40,3 +40,12 @@ Die UI-Größe wird atomar im Prozessor gehalten und beim Speichern als Nichtpar
 Die Entwicklung orientiert sich an Gale/Tumult (skalierte Inhaltsfläche, fester Aspekt, UI-Größe im Zustand). Der Bereich beginnt hier bei 75 % statt 50 %, um die bereits kritisierte Kleinschrift nicht unnötig weiter zu verkleinern; das Maximum beträgt 200 %. Alle Schriften und Vektorelemente werden in Zielauflösung gezeichnet. Nur das unveränderte Herstellerlogo bleibt an seine ursprüngliche Rasterauflösung gebunden.
 
 Der Produktname lautet für Host, VST3-Metadaten und Dateien Stromclip. Der gestalterische GUI-Titel STROMCLIP bleibt bestehen. Manufacturer Strm, Plugin Stcl, Bundle-ID, beide VST3-CIDs, Parameter-IDs und Schema 1 bleiben unverändert. tools/check_compatibility.py schützt den alten DSP- und Audio-Wrapper-Stand und die ursprüngliche Logo-Datei gegen versehentliche Änderungen.
+
+
+## Release 1.0 und Referenzkomponenten
+
+Der abgenommene DSP und der eigentliche Audio-Wrapper bleiben unverändert. Gegenüber dem akzeptierten 0.2-Layout wird ausschließlich die gemeinsame Kopf-Mittelachse korrigiert und die Produktversion auf 1.0 gesetzt. Die feste Achse y=67,5 richtet Logo, Produktsymbol, Titel und das gemeinsame Statusfeld aus. Die Implementierung des Feldes liegt wiederverwendbar in live::ZeroLatencyBadge.
+
+Die technische Übernahmeanleitung für Stromvoice, Stromspacer und Stromfinal steht in LIVE-SERIES-GUI-REUSE.md. Andere Produkte erhalten eigene Plugin-/Parameter-IDs; die Identitäten von Stromclip werden niemals neu vergeben.
+
+Der administrative Standardbranch kann mit der derzeitigen GitHub-Anbindung nicht geändert werden (HTTP 403). Maßgeblich für dieses Release sind deshalb ausdrücklich der unveränderliche Tag v1.0, der geprüfte Release-Commit und die dort verlinkten Assets, nicht der ältere Standardbranch dev/0.1.

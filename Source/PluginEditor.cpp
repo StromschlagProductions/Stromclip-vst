@@ -1,6 +1,8 @@
 #include "PluginEditor.h"
 #include <BinaryData.h>
 namespace {
+constexpr float headerAxis=67.5f;
+const auto latencyBadge=live::ZeroLatencyBadge::alignedRight(636,headerAxis);
 const juce::Rectangle<float> monitorBox(24,144,612,234),plot(44,196,548,145);
 float yFor(float sample) {return plot.getCentreY()-sample*(plot.getHeight()/2/1.6f);}
 }
@@ -88,10 +90,10 @@ std::vector<live::Caption> StromclipEditor::captions() const {
     const auto activityText=juce::String(clipActivity,1);
     const float activitySize=std::min(54.f,54.f*143.f/std::max(1.f,juce::GlyphArrangement::getStringWidth(font(54,true),activityText)));
     return {
-        {"STROMCLIP",{163,35,285,64},38,text,left,true},
+        {"STROMCLIP",{163,35,285,65},38,text,left,true},
         {"ZERO LATENCY PEAK CLIPPER",{126,101,510,24},14,gold},
-        {"ZERO LATENCY",{491,34,136,23},14,status,left,true},
-        {"0 SAMPLES / 0.00 ms",{477,60,151,23},13,secondary},
+        ZeroLatencyBadge::captions(latencyBadge)[0],
+        ZeroLatencyBadge::captions(latencyBadge)[1],
         {"SIGNAL MONITOR",{42,155,200,25},14,secondary,left,true},
         {"INPUT",{323,157,58,23},13,live::input}, {"OUTPUT",{394,157,70,23},13,live::signal}, {"CEILING",{489,157,96,23},13,gold},
         {"+",{608,int(std::min(yFor(threshold),plot.getCentreY()-12))-10,20,20},14,gold,centre},
@@ -108,13 +110,13 @@ std::vector<live::Caption> StromclipEditor::captions() const {
         {juce::String(processor.engine.maximum(),2)+" dB",{144,585,170,40},26,gold,left,true},
         {"SAMPLE PEAK",{334,596,172,23},12.5f,secondary},
         {"LIVE SERIES",{24,635,140,22},12.5f,gold,left,true},
-        {"0.2 DEV",{232,635,190,22},12.5f,secondary,centre}, {"VST3",{523,635,100,22},13,secondary,right}
+        {"1.0",{232,635,190,22},12.5f,secondary,centre}, {"VST3",{523,635,100,22},13,secondary,right}
     };
 }
 void StromclipEditor::paintContent(juce::Graphics& g) {
     g.fillAll(live::chassis);g.setGradientFill(juce::ColourGradient(juce::Colour(0xff222830),0,0,live::chassis,0,132,false));g.fillRect(0,0,660,132);
     g.setColour(live::line);g.drawHorizontalLine(131,24,636);g.drawImageWithin(logo,24,25,85,85,juce::RectanglePlacement::centred);
-    live::waveformIcon(g,126,50,30);live::panel(g,{466,25,170,64});g.setColour(live::status);g.fillEllipse(477,43,6,6);
+    live::waveformIcon(g,126,headerAxis-15,30);live::ZeroLatencyBadge::paintFrame(g,latencyBadge);
     drawMonitor(g);g.setColour(live::line);g.drawVerticalLine(427,398,575);
     for(int i=0;i<30;++i) {g.setColour(float(i)<std::min(clipActivity,24.0f)*30/24?live::activity:live::control);g.fillRoundedRectangle(448+float(i)*6,549,4,16,1);}
     g.setColour(live::line);g.drawHorizontalLine(580,24,636);g.drawHorizontalLine(631,24,636);

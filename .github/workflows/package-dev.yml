@@ -1,37 +1,77 @@
-name: Finalize tested DEV download
+# Filename retained so this registered workflow can be dispatched even though
+# the integration cannot change the old repository default branch.
+name: Stromclip 1.0 release preparation and publication
 on:
   workflow_dispatch:
     inputs:
       build_run_id:
-        description: Successful Stromclip DEV validation run
+        description: Validation run ID (prefix publish: only after visual review)
         required: true
         type: string
 permissions:
   contents: write
   actions: read
 jobs:
-  package:
+  release:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_REQUEST: ${{ inputs.build_run_id }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: dev/0.2
+          ref: release/1.0
+      - name: Resolve explicit stage or publish request
+        run: |
+          python3 - <<'PYMODE'
+          import os
+          request=os.environ['RELEASE_REQUEST']
+          publish=request.startswith('publish:')
+          run=str(int(request.removeprefix('publish:')))
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write('BUILD_RUN_ID='+run+'\nPUBLISH_RELEASE='+str(publish).lower()+'\n')
+          PYMODE
+      - name: Require completed successful validation of this exact commit
+        run: python3 tools/check_release_run.py "$BUILD_RUN_ID"
       - uses: actions/download-artifact@v4
         with:
-          name: Stromclip-0.2-DEV-Windows-x64
-          run-id: ${{ inputs.build_run_id }}
+          name: Stromclip-v1.0-Windows-x64
+          run-id: ${{ env.BUILD_RUN_ID }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: work-artifact
-      - name: Verify and finalize unchanged native build
-        env:
-          BUILD_RUN_ID: ${{ inputs.build_run_id }}
-        run: python tools/finalize_dev.py work-artifact "$BUILD_RUN_ID"
-      - name: Commit DEV downloads and measured documentation
+      - uses: actions/download-artifact@v4
+        with:
+          name: Stromclip-v1.0-Linux-validation
+          run-id: ${{ env.BUILD_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: work-linux
+      - name: Verify native archives, provenance and all release contents
+        run: python3 tools/prepare_release.py work-artifact work-linux "$BUILD_RUN_ID"
+      - name: Stage native screenshots and evidence for visual review
+        if: ${{ env.PUBLISH_RELEASE == 'false' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add downloads docs
-          git diff --cached --quiet && exit 0
-          git commit -m 'Stromclip 0.2 DEV downloads and native Windows validation [skip ci]'
-          git push origin HEAD:dev/0.2
+          git switch -c review/v1.0-${{ github.run_id }}
+          git add docs
+          git commit -m 'Native Stromclip 1.0 screenshots and validation evidence [skip ci]'
+          git push origin HEAD
+      - name: Publish explicitly authorized official release
+        if: ${{ env.PUBLISH_RELEASE == 'true' }}
+        run: |
+          if gh release view v1.0 >/dev/null 2>&1; then
+            echo 'Release v1.0 already exists; refusing to overwrite'
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin refs/tags/v1.0 >/dev/null 2>&1; then
+            echo 'Tag v1.0 already exists; refusing to overwrite'
+            exit 1
+          fi
+          gh release create v1.0 release-assets/* --target "$(git rev-parse HEAD)" --title 'Stromclip 1.0' --notes-file docs/releases/1.0.md --latest
+          gh release view v1.0 --json url,isDraft,isPrerelease,targetCommitish,assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Stromclip-v1.0-verified-release-assets
+          path: release-assets/
