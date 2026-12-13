@@ -58,6 +58,19 @@ template<class T> void run() {
     track=false;CHECK(allocations==0);
     stromclip::Frame f;unsigned popped=0;while(engine.monitor.pop(f))++popped;CHECK(popped==stromclip::Monitor::capacity-1);
 }
+void blockInvarianceAndActivity() {
+    stromclip::Engine whole,split;whole.prepare(48000);split.prepare(48000);
+    float a[257],b[257];for(int i=0;i<257;++i)a[i]=b[i]=float(std::sin(i*0.17)*1.5);
+    float* p[]{a};whole.process(p,1,257,3.7f,-8.2f);
+    int offset=0;for(int n:{1,7,32,63,64,90}) {float* q[]{b+offset};split.process(q,1,n,3.7f,-8.2f);offset+=n;}
+    CHECK(offset==257);CHECK(std::memcmp(a,b,sizeof(a))==0);
+    // An envelope may span two blocks with different parameters. Preserve
+    // the actual overhang for each segment rather than reusing new settings.
+    stromclip::Engine monitor;monitor.prepare(48000);monitor.monitor.enabled.store(true);
+    float first[32],second[32];std::fill_n(first,32,1.f);std::fill_n(second,32,0.01f);
+    float* x[]{first};monitor.process(x,1,32,0,-12);x[0]=second;monitor.process(x,1,32,0,0);
+    stromclip::Frame frame;CHECK(monitor.monitor.pop(frame));near(frame.activity,12,1e-5);near(monitor.maximum(),12,1e-5);
+}
 void queueConcurrency() {
     stromclip::Monitor q;std::atomic<bool> done{false};
     std::thread producer([&]{for(int i=1;i<=200000;++i){stromclip::Frame f;f.inLow=float(i);f.outHigh=-float(i);q.push(f);}done.store(true);});
@@ -65,11 +78,12 @@ void queueConcurrency() {
     while(!done.load()){while(q.pop(f)){CHECK(f.inLow>last);CHECK(f.outHigh==-f.inLow);last=f.inLow;}}
     producer.join();while(q.pop(f)){CHECK(f.inLow>last);CHECK(f.outHigh==-f.inLow);last=f.inLow;}
 }
-int main() {try {run<float>();run<double>();queueConcurrency();
-    stromclip::Engine e;e.prepare(48000);float a[512]{},b[512]{};float* p[]{a,b};
-    auto t=std::chrono::steady_clock::now();for(int i=0;i<48000*60/512;++i)e.process(p,2,512,6,-6);
+int main() {try {run<float>();run<double>();blockInvarianceAndActivity();queueConcurrency();
+    stromclip::Engine e;e.prepare(48000);float a[512]{},b[512]{},source[512];float* p[]{a,b};
+    for(int i=0;i<512;++i)source[i]=float(1.2*std::sin(i*0.17));
+    auto t=std::chrono::steady_clock::now();for(int i=0;i<48000*60/512;++i){std::memcpy(a,source,sizeof(a));std::memcpy(b,source,sizeof(b));e.process(p,2,512,6,-6);}
     const auto ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-t).count();
     std::cout<<"PASS: float/double, 7 sample rates, 9 block sizes, mono/stereo, ceiling/gain/impulse/invalid/allocation/SPSC\n";
-    std::cout<<"Impulse displacement: 0 samples (all cases). Stereo 60 s DSP benchmark: "<<ms<<" ms wall time\n";
+    std::cout<<"Impulse displacement: 0 samples (all cases). Stereo 60 s active DSP benchmark (including buffer copy): "<<ms<<" ms wall time\n";
     return 0;
 } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

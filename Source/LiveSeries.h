@@ -10,6 +10,10 @@ inline void label(juce::Graphics& g,juce::String s,juce::Rectangle<int> r,float 
     g.setColour(c); g.setFont(juce::Font(juce::FontOptions(size,bold?juce::Font::bold:juce::Font::plain)));
     g.drawText(s,r,align);
 }
+inline void label(juce::Graphics& g,const char* s,juce::Rectangle<int> r,float size,juce::Colour c,
+                  int align=juce::Justification::centredLeft,bool bold=false) {
+    label(g,juce::String::fromUTF8(s),r,size,c,align,bold);
+}
 inline void panel(juce::Graphics& g,juce::Rectangle<float> r,juce::Colour c=display) {
     g.setColour(c); g.fillRoundedRectangle(r,9); g.setColour(line); g.drawRoundedRectangle(r,9,1);
 }

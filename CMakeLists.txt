@@ -14,12 +14,16 @@ if(AUDIO_DSP_ONLY)
     return()
 endif()
 set(STROMCLIP_JUCE_PATH "" CACHE PATH "Local JUCE 8.0.9")
+if(NOT STROMCLIP_JUCE_PATH AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third_party/JUCE/CMakeLists.txt")
+    set(STROMCLIP_JUCE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/third_party/JUCE")
+endif()
 if(STROMCLIP_JUCE_PATH)
     add_subdirectory(${STROMCLIP_JUCE_PATH} JUCE)
 else()
     include(FetchContent)
-    FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
-        GIT_TAG f72bad64d29715216226685810c5196bd0d79d77)
+    FetchContent_Declare(JUCE
+        URL https://github.com/juce-framework/JUCE/archive/f72bad64d29715216226685810c5196bd0d79d77.tar.gz
+        URL_HASH SHA256=53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb)
     FetchContent_MakeAvailable(JUCE)
 endif()
 juce_add_binary_data(StromclipAssets SOURCES Assets/stromschlag-logo.png)

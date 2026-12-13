@@ -41,6 +41,13 @@ jobs:
           if ($process.ExitCode -ne 0) { throw "pluginval exit $($process.ExitCode)" }
           if ($combined -match '(?m)(FAILED!!|^\s*\*{3} FAILED|^\s*FAILURE\s*$|!!! Test \d+ failed)') { throw 'pluginval reported failure' }
           if ($combined -notmatch '(?m)^SUCCESS\s*$') { throw 'pluginval did not confirm SUCCESS' }
+      - name: Verify native VST3 metadata
+        shell: pwsh
+        run: |
+          $bundle = "build/Stromclip_artefacts/Release/VST3/STROMCLIP.vst3"
+          $metadata = Get-Content "$bundle/Contents/Resources/moduleinfo.json" -Raw | ConvertFrom-Json
+          if ($metadata.Version -ne "0.1.0" -or $metadata.'Factory Info'.Vendor -ne "Stromschlag Audio") { throw "Unexpected metadata" }
+          if (-not (Test-Path "$bundle/Contents/x86_64-win/STROMCLIP.vst3")) { throw "Windows x64 binary missing" }
       - name: Package development download
         shell: pwsh
         run: |
@@ -50,15 +57,22 @@ jobs:
           Copy-Item docs package/ -Recurse
           Copy-Item test-results.txt package/
           Copy-Item pluginval-logs package/ -Recurse
+          git archive --format=zip --output=source.zip HEAD
+          Expand-Archive source.zip -DestinationPath sources
+          New-Item -ItemType Directory -Force sources/third_party | Out-Null
+          Copy-Item build/_deps/juce-src sources/third_party/JUCE -Recurse
+          Copy-Item docs/STROMCLIP-0.1-DEV.png sources/docs/ -Force
+          Compress-Archive -Path sources/* -DestinationPath STROMCLIP-0.1-DEV-Source.zip
           Compress-Archive -Path package/* -DestinationPath STROMCLIP-0.1-DEV-Windows-x64-VST3.zip
-          (Get-FileHash STROMCLIP-0.1-DEV-Windows-x64-VST3.zip -Algorithm SHA256).Hash.ToLower() | Out-File SHA256.txt -Encoding ascii
+          Get-FileHash STROMCLIP-0.1-DEV-Windows-x64-VST3.zip,STROMCLIP-0.1-DEV-Source.zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Set-Content SHA256SUMS.txt -Encoding ascii
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: STROMCLIP-0.1-DEV-Windows-x64
           path: |
             STROMCLIP-0.1-DEV-Windows-x64-VST3.zip
-            SHA256.txt
+            STROMCLIP-0.1-DEV-Source.zip
+            SHA256SUMS.txt
             test-results.txt
             pluginval-logs/
             docs/STROMCLIP-0.1-DEV.png

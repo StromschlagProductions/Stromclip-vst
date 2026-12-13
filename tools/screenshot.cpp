@@ -11,7 +11,7 @@ int main(int argc,char** argv) {
     std::unique_ptr<juce::AudioProcessorEditor> editor(processor.createEditor());
     juce::AudioBuffer<float> buffer(2,512);juce::MidiBuffer midi;
     // Deterministic demo signal, through the real DSP and real GUI queue.
-    for(int block=0;block<90;++block) {
+    for(int block=0;block<72;++block) {
         for(int i=0;i<512;++i) {double t=double(block*512+i)/48000.;float v=float(0.52*std::sin(juce::MathConstants<double>::twoPi*73*t)*(0.65+0.35*std::sin(juce::MathConstants<double>::twoPi*3*t)));buffer.setSample(0,i,v);buffer.setSample(1,i,-v*0.8f);}
         processor.processBlock(buffer,midi);
         if(block%3==0) static_cast<StromclipEditor*>(editor.get())->refreshVisualisation();

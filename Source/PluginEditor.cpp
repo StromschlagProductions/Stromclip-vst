@@ -56,7 +56,7 @@ void StromclipEditor::drawMonitor(juce::Graphics& g) {
     live::label(g,"OUTPUT",{637,165,62,20},10,live::signal);
     live::label(g,"CEILING",{714,165,80,20},10,live::gold);
     live::label(g,"PRE / POST CLIP  ·  L + R PEAK ENVELOPE",{49,363,500,17},10,live::secondary);
-    live::label(g,"± " + juce::String(ceiling.getValue(),1)+" dBFS",{657,363,184,17},10,live::gold,juce::Justification::centredRight);
+    live::label(g,juce::String::fromUTF8("± ") + juce::String(ceiling.getValue(),1)+" dBFS",{657,363,184,17},10,live::gold,juce::Justification::centredRight);
 }
 void StromclipEditor::paint(juce::Graphics& g) {
     g.fillAll(live::chassis);
