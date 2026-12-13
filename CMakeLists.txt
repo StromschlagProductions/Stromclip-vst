@@ -5,6 +5,10 @@ project(Stromclip VERSION ${STROMCLIP_VERSION} LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+# Keep JUCE parameter-grid arithmetic consistent with the accepted Windows build.
+# FMA contraction can turn an exact 0 dB setting into a tiny nonzero gain.
+add_compile_options("$<$<CXX_COMPILER_ID:GNU,Clang>:-ffp-contract=off>"
+                    "$<$<CXX_COMPILER_ID:MSVC>:/fp:precise>")
 option(AUDIO_DSP_ONLY "Portable DSP tests only" OFF)
 include(CTest)
 add_executable(DSPTests Tests/DSPTests.cpp)
@@ -26,12 +30,12 @@ else()
         URL_HASH SHA256=53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb)
     FetchContent_MakeAvailable(JUCE)
 endif()
-juce_add_binary_data(StromclipAssets SOURCES Assets/stromschlag-logo.png)
+juce_add_binary_data(StromclipAssets SOURCES Assets/stromschlag-logo.png Assets/fonts/selawkb.ttf)
 juce_add_plugin(Stromclip COMPANY_NAME "Stromschlag Audio" BUNDLE_ID "audio.stromschlag.stromclip"
     PLUGIN_MANUFACTURER_CODE Strm PLUGIN_CODE Stcl FORMATS VST3 PRODUCT_NAME "Stromclip"
     IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE NEEDS_MIDI_OUTPUT FALSE IS_MIDI_EFFECT FALSE
     VST3_CATEGORIES Fx Dynamics COPY_PLUGIN_AFTER_BUILD FALSE)
-target_sources(Stromclip PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
+target_sources(Stromclip PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/ProductTypography.cpp)
 target_compile_definitions(Stromclip PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(Stromclip PRIVATE StromclipAssets juce::juce_audio_processors juce::juce_gui_basics
     PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)

@@ -1,4 +1,4 @@
-# LIVE SERIES · Designsystem 1.2 · Referenz Stromclip v1.0
+# LIVE SERIES · Designsystem 1.3 · Referenz Stromclip v1.0
 
 Verbindlich für **Stromclip, Stromvoice, Stromspacer und Stromfinal**. Plugin-Auswahl, Metadaten, Bundle-/Dateinamen und Downloads verwenden diese normale Schreibweise. Innerhalb des GUI darf der Produktname weiterhin als STROMCLIP, STROMVOICE, STROMSPACER bzw. STROMFINAL gesetzt werden. Bestehende technische IDs werden bei rein visuellen Änderungen niemals neu vergeben.
 
@@ -28,6 +28,12 @@ Stromclip 1.0: 660 × 660 statt 900 × 660 logische Pixel (26,7 % schmaler, glei
 Kopf bis y=132: unverändertes 85-px-Herstellerlogo links; goldenes audio-waveform-Symbol und 38-px-Produkttitel höher angeordnet und auf die vertikale Logomitte ausgerichtet. Rechts gut lesbarer Zero-Latency-Status. Kein redundanter Herstellertext oberhalb des Titels. Untertitel 14 px. Fußzeile nur LIVE SERIES, Produktversion und Format; keine zusätzliche Herstellernennung.
 
 Monitor y=144…378, darunter zwei Drehregler und rechts Clip Activity. Maximalwert und RESET y=580…625, Fußzeile ab y=631. Der Monitor benötigt keine volle Breitwanddarstellung. Eingang bleibt Graublau, Ausgang Grün, positive/negative Ceiling Gold. Bei niedriger Ceiling halten kurze goldene Hinweislinien die +/−-Zeichen getrennt und lesbar.
+
+## Verbindliche Produktschrift
+
+**Selawik Bold 1.01** ist die feste Produktschrift für **Stromclip, Stromvoice, Stromspacer und Stromfinal**. Ausschließlich aus `Assets/fonts/selawkb.ttf` einbetten, echter Bold-Schnitt, keine OS-Ersatzschrift und keine synthetische Fettung. `live::productFont(38)` / `live::FontRole::productTitle` verwenden. Das große I hat keine horizontalen Querbalken. Stromclip behält 38 logische Pixel, Rechteck und Mittelachse; Haupttext #EEEEEE und goldene Akzente #E0AA5A bleiben unverändert.
+
+Die Referenz-Repositories legen nur JUCE Sans Serif Bold fest und enthalten keine eigene Schriftdatei. Nach Prüfung der Homepage wurde Selawik ausdrücklich als offene Annäherung an Segoe UI unter Windows freigegeben. Keine Behauptung einer identischen ursprünglichen Referenzfamilie. [Recherche und Entscheidung](PRODUKTTYPOGRAFIE.md), [Herkunft/Hashes](../Assets/fonts/ORIGIN.md), vollständige [SIL-OFL-1.1](../Assets/fonts/OFL.txt) verbindlich mit übernehmen. Die übrigen funktionalen Schriftrollen bleiben unverändert.
 
 ## Lesbarkeit
 

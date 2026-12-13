@@ -24,7 +24,7 @@ with zipfile.ZipFile(windows/archive_names[0]) as binary,zipfile.ZipFile(windows
         for path in (root/folder).rglob('*'):
             if path.is_file():
                 name=path.relative_to(root).as_posix();actual=source.read(name);expected=path.read_bytes()
-                if path.suffix not in ['.png']:actual=actual.replace(b'\r\n',b'\n');expected=expected.replace(b'\r\n',b'\n')
+                if path.suffix not in ['.png','.ttf']:actual=actual.replace(b'\r\n',b'\n');expected=expected.replace(b'\r\n',b'\n')
                 assert actual==expected,'Source differs: '+name
     for name in ['CMakeLists.txt','VERSION','LICENSE','THIRD_PARTY.md']:
         assert source.read(name).replace(b'\r\n',b'\n')==(root/name).read_bytes().replace(b'\r\n',b'\n'),name
@@ -32,8 +32,12 @@ with zipfile.ZipFile(windows/archive_names[0]) as binary,zipfile.ZipFile(windows
     assert sha(source.read('Source/Clipper.h').replace(b'\r\n',b'\n'))=='f0f2877dfba13ffa8a23be86083a43a1c9f53dc7d537f2acb60244c67ebbbd32'
     for name in ['third_party/JUCE/LICENSE.md','third_party/JUCE/CMakeLists.txt','docs/LIVE-SERIES-GUI-REUSE.md']:
         assert name in source.namelist(),name
-    for name in ['Assets/LUCIDE-LICENSE','JUCE-LICENSE.md','LICENSE','docs/LIVE-SERIES-DESIGN.md','docs/LIVE-SERIES-GUI-REUSE.md']:
+    for name in ['Assets/LUCIDE-LICENSE','Assets/fonts/selawkb.ttf','Assets/fonts/OFL.txt','Assets/fonts/ORIGIN.md','JUCE-LICENSE.md','LICENSE','docs/LIVE-SERIES-DESIGN.md','docs/LIVE-SERIES-GUI-REUSE.md','docs/PRODUKTTYPOGRAFIE.md']:
         assert name in binary.namelist(),name
+    font_sha='f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904'
+    assert sha(source.read('Assets/fonts/selawkb.ttf'))==font_sha
+    assert sha(binary.read('Assets/fonts/selawkb.ttf'))==font_sha
+    assert info['product_font']['sha256']==font_sha and info['product_font']['fallback_enabled'] is False
     dll=binary.read('Stromclip.vst3/Contents/x86_64-win/Stromclip.vst3')
     pe=struct.unpack_from('<I',dll,0x3c)[0]
     assert dll[:2]==b'MZ' and dll[pe:pe+4]==b'PE\x00\x00' and struct.unpack_from('<H',dll,pe+4)[0]==0x8664

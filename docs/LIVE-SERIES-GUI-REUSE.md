@@ -11,6 +11,8 @@ git clone --depth 1 --branch v1.0 https://github.com/StromschlagProductions/Stro
 | Quelldatei bei v1.0 | Übernahme / Aufgabe |
 |---|---|
 | Source/LiveSeries.h | Unabhängige JUCE-GUI-Bausteine: Palette, Typografie, Caption, Panels, Look, Knöpfe, Taster, Resize-Griff, ZeroLatencyBadge |
+| Source/ProductTypography.h und .cpp | Eingebettete Selawik-Bold-Typeface und `live::productFont` für Produkttitel; .cpp im neuen GUI-Target kompilieren |
+| Assets/fonts/selawkb.ttf, OFL.txt und ORIGIN.md | Unveränderte Fontbytes, vollständige OFL-Lizenz und feste Herkunft zusammen übernehmen |
 | Source/EditorGeometry.h | Konkretes Stromclip-Größenprofil und Screen-Fitting; für andere Seitenverhältnisse entsprechend im neuen Produkt anpassen |
 | Source/PluginEditor.h und .cpp | Funktionierendes Integrationsmuster für Inhaltsfläche, Skalierung, Header und Resize; nicht den Stromclip-Signalmonitor in andere DSPs kopieren |
 | Source/PluginProcessor.h und .cpp | Nur Muster der optionalen GUI-Zustandsfelder und Nichtparameteränderung lesen; keine Stromclip-Identitäten übernehmen |
@@ -26,7 +28,17 @@ Die aktuelle Lizenz des kopierten Codes ist AGPL-3.0. JUCE 8.0.9 ist in dieser R
 
 Alle Farben direkt aus `live::chassis`, `display`, `control`, `gold`, `selected`, `signal`, `status`, `activity`, `secondary`, `text`, `line`, `ivory`, `input` verwenden. Keine parallele, leicht abweichende Palette anlegen.
 
-`live::font(float size, bool bold=false)` erstellt die native serifenlose Schrift. Rollen bei 100 %: Produkttitel 38, Funktionslabels 14–15, Legenden/Einheiten 13, technische Nebentexte/Footer 12,5, Reglerwerte und RESET 18, Maximalwert 26, große Aktivität bis 54 logische Pixel. `live::label(...)` zeichnet Text; `live::Caption` speichert Text, Rechteck, Größe, Farbe, Ausrichtung und Gewicht gemeinsam, sodass Rendering und Layout-Prüfung dieselben Daten verwenden.
+`live::productFont(float height=38)` liefert ausschließlich die eingebettete Selawik Bold 1.01 mit deaktiviertem OS-Fallback. `live::font(float size, bool bold=false)` bleibt für funktionale native Beschriftungen unverändert. Rollen bei 100 %: Produkttitel 38, Funktionslabels 14–15, Legenden/Einheiten 13, technische Nebentexte/Footer 12,5, Reglerwerte und RESET 18, Maximalwert 26, große Aktivität bis 54 logische Pixel. `live::label(...)` zeichnet Text; `live::Caption` speichert Text, Rechteck, Größe, Farbe, Ausrichtung und Gewicht gemeinsam, sodass Rendering und Layout-Prüfung dieselben Daten verwenden.
+
+Produkttitel mit `live::FontRole::productTitle` als letztem Caption-Argument markieren und mit `live::label(g, caption)` zeichnen. Für die Breitenprüfung `live::captionFont(caption)` verwenden. Standard-Captions behalten ihre bisherigen funktionalen Schriftrollen. `productFont` im GUI verwenden, niemals im Audio-Callback.
+
+```cmake
+juce_add_binary_data(MyAssets SOURCES Assets/stromschlag-logo.png Assets/fonts/selawkb.ttf)
+target_sources(MyPlugin PRIVATE Source/ProductTypography.cpp)
+target_link_libraries(MyPlugin PRIVATE MyAssets)
+```
+
+Der generierte Header heißt hier `BinaryData.h`, Namespace `BinaryData`, Ressource `selawkb_ttf`. Bei einem bewusst anderen BinaryData-Namespace ausschließlich diese Bindung in ProductTypography.cpp anpassen; niemals auf `FontOptions("Selawik", ...)` oder eine installierte Schrift ausweichen. Fontdatei und Lizenz müssen in beiden Distributionspaketen enthalten sein. [Recherche und verbindliche Fontentscheidung](PRODUKTTYPOGRAFIE.md).
 
 Keine allgemeine Schriftverkleinerung als Ersatz für ausreichende Platzplanung. Hauptwerte, Funktionsnamen und Einheiten müssen bei Standardgröße lesbar sein.
 

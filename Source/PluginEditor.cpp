@@ -90,7 +90,7 @@ std::vector<live::Caption> StromclipEditor::captions() const {
     const auto activityText=juce::String(clipActivity,1);
     const float activitySize=std::min(54.f,54.f*143.f/std::max(1.f,juce::GlyphArrangement::getStringWidth(font(54,true),activityText)));
     return {
-        {"STROMCLIP",{163,35,285,65},38,text,left,true},
+        {"STROMCLIP",{163,35,285,65},38,text,left,true,FontRole::productTitle},
         {"ZERO LATENCY PEAK CLIPPER",{126,101,510,24},14,gold},
         ZeroLatencyBadge::captions(latencyBadge)[0],
         ZeroLatencyBadge::captions(latencyBadge)[1],
@@ -120,14 +120,14 @@ void StromclipEditor::paintContent(juce::Graphics& g) {
     drawMonitor(g);g.setColour(live::line);g.drawVerticalLine(427,398,575);
     for(int i=0;i<30;++i) {g.setColour(float(i)<std::min(clipActivity,24.0f)*30/24?live::activity:live::control);g.fillRoundedRectangle(448+float(i)*6,549,4,16,1);}
     g.setColour(live::line);g.drawHorizontalLine(580,24,636);g.drawHorizontalLine(631,24,636);
-    for(const auto& c:captions())live::label(g,c.text,c.bounds,c.size,c.colour,c.align,c.bold);
+    for(const auto& c:captions())live::label(g,c);
 }
 juce::StringArray StromclipEditor::layoutProblems() const {
     juce::StringArray problems;const auto labels=captions();
     for(size_t i=0;i<labels.size();++i) {
         const auto& c=labels[i];
         if(!content.getLocalBounds().contains(c.bounds))problems.add("Outside canvas: "+c.text);
-        if(juce::GlyphArrangement::getStringWidth(live::font(c.size,c.bold),c.text)>float(c.bounds.getWidth())+1)problems.add("Text truncated: "+c.text);
+        if(juce::GlyphArrangement::getStringWidth(live::captionFont(c),c.text)>float(c.bounds.getWidth())+1)problems.add("Text truncated: "+c.text);
         if(c.size>float(c.bounds.getHeight()))problems.add("Text height: "+c.text);
         for(size_t j=i+1;j<labels.size();++j)if(c.bounds.intersects(labels[j].bounds))problems.add("Overlapping labels: "+c.text+" / "+labels[j].text);
     }

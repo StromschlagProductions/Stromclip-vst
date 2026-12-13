@@ -30,6 +30,8 @@ Der JUCE-APVTS-Zustand verwendet `STROMCLIP_STATE` und Schema 1. Vor dem Recall 
 
 C++17/JUCE 8.0.9, Windows x64 VST3 als erstes Ziel. Statische MSVC-Laufzeit. Quellarchitektur und DSP sind auf Linux/macOS ausgelegt; ausgelieferte Binärdatei ist ausschließlich Windows. Portierung bedeutet zusätzliche native Builds und Hosttests, keine andere DSP-Logik.
 
+Die Buildkonfiguration verwendet GCC/Clang `-ffp-contract=off` beziehungsweise MSVC `/fp:precise`. Automatische FMA-Kontraktion kann in der unveränderten JUCE-Parameter-Rasterung `-24 + 0.01 * 2400` einen kleinen Rest statt exakt 0 dB erzeugen. Das wurde mit aktivierter FMA-Unterstützung reproduziert (−0,000000536442 statt 0). Getrennte Rundung entspricht dem akzeptierten Windows-Build und erhält den bitgleichen Neutralpfad auch auf neueren Linux-Compilern. Engine, Parameterbereiche und Audio-Callback bleiben unverändert; der echte Prozessortest verlangt zusätzlich exakt 0 dB in beiden Rohparametern.
+
 
 ## GUI-Skalierung und Wiederherstellung
 
@@ -44,8 +46,10 @@ Der Produktname lautet für Host, VST3-Metadaten und Dateien Stromclip. Der gest
 
 ## Release 1.0 und Referenzkomponenten
 
-Der abgenommene DSP und der eigentliche Audio-Wrapper bleiben unverändert. Gegenüber dem akzeptierten 0.2-Layout wird ausschließlich die gemeinsame Kopf-Mittelachse korrigiert und die Produktversion auf 1.0 gesetzt. Die feste Achse y=67,5 richtet Logo, Produktsymbol, Titel und das gemeinsame Statusfeld aus. Die Implementierung des Feldes liegt wiederverwendbar in live::ZeroLatencyBadge.
+Der abgenommene DSP und der eigentliche Audio-Wrapper bleiben unverändert. Gegenüber dem akzeptierten 0.2-Layout wird die gemeinsame Kopf-Mittelachse korrigiert, die freigegebene Produktschrift Selawik Bold eingebettet und die Produktversion auf 1.0 gesetzt. Die feste Achse y=67,5 richtet Logo, Produktsymbol, Titel und das gemeinsame Statusfeld aus. Die Implementierung des Feldes liegt wiederverwendbar in live::ZeroLatencyBadge.
 
 Die technische Übernahmeanleitung für Stromvoice, Stromspacer und Stromfinal steht in LIVE-SERIES-GUI-REUSE.md. Andere Produkte erhalten eigene Plugin-/Parameter-IDs; die Identitäten von Stromclip werden niemals neu vergeben.
 
 Der administrative Standardbranch kann mit der derzeitigen GitHub-Anbindung nicht geändert werden (HTTP 403). Maßgeblich für dieses Release sind deshalb ausdrücklich der unveränderliche Tag v1.0, der geprüfte Release-Commit und die dort verlinkten Assets, nicht der ältere Standardbranch dev/0.1.
+
+Die verbindliche Produkttypografie und tatsächliche Referenzrecherche stehen in [PRODUKTTYPOGRAFIE.md](PRODUKTTYPOGRAFIE.md). Nur Produkttitel verwenden die eingebettete Schrift; Funktionslabels und DSP bleiben davon unabhängig.

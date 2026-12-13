@@ -6,6 +6,7 @@
 - Produktsymbol nach Lucide `audio-waveform`: Lucide Contributors, ISC. Vollständiger Lizenztext einschließlich Feather-Herkunft in `Assets/LUCIDE-LICENSE`. Die Linien werden nativ gezeichnet; keine Laufzeit-Iconbibliothek.
 - Originales Stromschlag-Audio-Logo: unveränderte Ressource aus StromschlagProductions/Gale-vst, Commit und Pfad siehe `docs/GRUNDLAGEN.md`. Markenrechte verbleiben beim Rechteinhaber; keine eigenständige Freigabe der Marke durch die Code-Lizenz.
 - Kein GVST-/GClip-Code oder sonstiger proprietärer DSP-Quellcode übernommen.
+- Produkttitel: unverändertes Microsoft Selawik Bold 1.01 (`Assets/fonts/selawkb.ttf`), Copyright 2015 Microsoft Corporation, Reserved Font Name Selawik, SIL Open Font License 1.1. Vollständiger Copyright- und Lizenztext in `Assets/fonts/OFL.txt`; feste Herkunft und Prüfsummen in `Assets/fonts/ORIGIN.md`. Die Schrift wird eingebettet und benötigt keine Installation. Sie ist eine bewusst gewählte offene Alternative zur Segoe-UI-Anmutung der Windows-Homepage, keine identische Segoe-UI-Datei.
 
 Die Open-Source-Lizenztexte der mit JUCE eingebundenen Komponenten verbleiben vollständig im mitgelieferten Quellbaum. Für Änderungen und Rebuilds siehe README. Source-Archiv und Windows-Binärpaket gehören zum selben Release-Stand.
 

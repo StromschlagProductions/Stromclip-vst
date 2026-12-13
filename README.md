@@ -66,3 +66,5 @@ CI: native Windows-/Linux-Builds, DSP-/Prozessor-/GUI-Tests, pluginval Strictnes
 [Technik](docs/TECHNIK.md) · [LIVE SERIES Referenzstandard](docs/LIVE-SERIES-DESIGN.md) · [GUI-Wiederverwendung](docs/LIVE-SERIES-GUI-REUSE.md) · [Grundlagen](docs/GRUNDLAGEN.md) · [Lizenzhinweise](THIRD_PARTY.md).
 
 0.1 wurde nach Rückmeldung des Auftraggebers erfolgreich in Studio One Pro 8 praktisch getestet. Für 1.0 werden die automatisierten Nachweise gesondert dokumentiert; eine eigene zusätzliche Studio-One-Sitzung wird nicht behauptet. Keine Homepage- oder Bundle-Änderung.
+
+Produkttitel: eingebettetes **Selawik Bold 1.01**, unverändert unter SIL OFL 1.1. [Typografierecherche und verbindliche Entscheidung](docs/PRODUKTTYPOGRAFIE.md) · [Font-Herkunft](Assets/fonts/ORIGIN.md). Funktionale Schriftrollen bleiben unverändert.

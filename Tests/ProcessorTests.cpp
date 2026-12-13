@@ -16,6 +16,8 @@ template<class T> void processing(StromclipProcessor& p) {
         p.setProcessingPrecision(std::is_same_v<T,double>?juce::AudioProcessor::doublePrecision:juce::AudioProcessor::singlePrecision);
         p.prepareToPlay(sr,n);CHECK(p.getLatencySamples()==0);CHECK(p.getTailLengthSeconds()==0);
         juce::AudioBuffer<T> b(c,n);juce::MidiBuffer midi;set(p,"inputGain",0);set(p,"ceiling",0);
+        CHECK(p.parameters.getRawParameterValue("inputGain")->load()==0.0f);
+        CHECK(p.parameters.getRawParameterValue("ceiling")->load()==0.0f);
         b.clear();const int k=n/2;b.setSample(0,k,T(0.2));
         allocations=0;track=true;p.processBlock(b,midi);track=false;CHECK(allocations==0);
         for(int i=0;i<n;++i)CHECK(b.getSample(0,i)==(i==k?T(0.2):T(0)));
@@ -27,7 +29,21 @@ template<class T> void processing(StromclipProcessor& p) {
         p.releaseResources();
     }
 }
-int main(){try{juce::ScopedJuceInitialiser_GUI gui;StromclipProcessor p;CHECK(p.getParameters().size()==2);CHECK(!p.acceptsMidi());processing<float>(p);processing<double>(p);
+int main(){try{juce::ScopedJuceInitialiser_GUI gui;
+    const auto titleFont=live::productFont();
+    CHECK(titleFont.getTypefacePtr()!=nullptr);CHECK(titleFont.getTypefacePtr()->getName()=="Selawik");
+    CHECK(titleFont.getTypefaceStyle()=="Bold");CHECK(!titleFont.getFallbackEnabled());near(titleFont.getHeight(),38);
+    CHECK(titleFont.getTypefacePtr()==live::productFont(76).getTypefacePtr());
+    for(const char* title:{"STROMCLIP","STROMVOICE","STROMSPACER","STROMFINAL"}) {
+        juce::GlyphArrangement glyphs;glyphs.addLineOfText(titleFont,title,0,0);
+        CHECK(glyphs.getNumGlyphs()==int(std::strlen(title)));
+        for(int i=0;i<glyphs.getNumGlyphs();++i)CHECK(glyphs.getGlyph(i).getGlyphIndex()!=0);
+    }
+    juce::GlyphArrangement capitalI;capitalI.addLineOfText(titleFont,"I",0,0);
+    juce::Path outline;capitalI.createPath(outline);const auto ink=outline.getBounds();
+    CHECK(!outline.isEmpty());CHECK(ink.getWidth()/ink.getHeight()<0.25f);
+    std::cout<<"PASS: embedded Selawik Bold 1.01, product height 38, cached face, OS fallback disabled, four LIVE SERIES titles and barless capital I\n";
+    StromclipProcessor p;CHECK(p.getParameters().size()==2);CHECK(!p.acceptsMidi());processing<float>(p);processing<double>(p);
     set(p,"inputGain",7.25f);set(p,"ceiling",-9.5f);juce::MemoryBlock state;p.getStateInformation(state);StromclipProcessor restored;restored.setStateInformation(state.getData(),int(state.getSize()));
     near(restored.parameters.getRawParameterValue("inputGain")->load(),7.25,1e-4);near(restored.parameters.getRawParameterValue("ceiling")->load(),-9.5,1e-4);
     const char junk[]{1,2,3,4};restored.setStateInformation(junk,4);restored.setStateInformation(nullptr,0);near(restored.parameters.getRawParameterValue("ceiling")->load(),-9.5,1e-4);
