@@ -2,6 +2,18 @@
 
 Diese Anleitung ist für neue, separate Codex-Umgebungen und Repositories von Stromvoice, Stromspacer und Stromfinal bestimmt. Sie enthält keine DSP-Implementierung dieser Produkte. Maßgeblich ist der unveränderliche [Release-Tag v1.0](https://github.com/StromschlagProductions/Stromclip-vst/tree/v1.0), nicht ein alter Standardbranch oder eine neue textliche Nachzeichnung der Oberfläche.
 
+Die GUI-Grundlage bleibt der getestete Release-Tag. Zusätzlich gilt der [Versionsnachtrag im aktuellen Designsystem](https://github.com/StromschlagProductions/Stromclip-vst/blob/release/1.0/docs/LIVE-SERIES-DESIGN.md#verbindliche-versionsdarstellung-in-der-fußzeile): Die Versions-Caption im neuen Plugin von Anfang an mit kleinem v setzen, beispielsweise **v0.1 DEV** beziehungsweise **v1.0**. Der eingefrorene Release-Quellstand enthält an dieser Stelle noch **1.0**; diese Caption beim Übernehmen ausdrücklich ersetzen.
+
+```cpp
+// Unveränderte funktionale Schriftrolle, Größe und Ausrichtung:
+const auto versionText = juce::String("v") + publicVersion + (isDev ? " DEV" : "");
+live::Caption versionCaption{versionText, versionBounds, 12.5f,
+                             live::secondary, juce::Justification::centred};
+live::label(g, versionCaption);
+```
+
+Dies ändert ausschließlich die sichtbare Caption. Technische Versionsnummer, IDs, Zustand und DSP bleiben unabhängig. Vollständige Fußzeile: **LIVE SERIES · v0.1 DEV · VST3** oder **LIVE SERIES · v1.0 · VST3**.
+
 ## Referenz holen und Dateien übernehmen
 
 ```sh

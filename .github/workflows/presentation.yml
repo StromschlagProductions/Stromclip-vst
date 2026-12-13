@@ -1,0 +1,51 @@
+name: LIVE SERIES presentation screenshots
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: presentation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  screenshots:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply only the explicitly requested presentation caption
+        shell: pwsh
+        run: |
+          git fetch --depth 1 origin refs/tags/v1.0
+          if ($LASTEXITCODE -ne 0) { throw 'Release reference unavailable' }
+          python tools/prepare_presentation.py
+          if ($LASTEXITCODE -ne 0) { throw 'Presentation source gate failed' }
+          python tools/check_compatibility.py
+          if ($LASTEXITCODE -ne 0) { throw 'Frozen DSP and identity gate failed' }
+      - name: Configure native Windows x64 editor tools
+        run: cmake -S . -B build -A x64
+      - name: Build screenshot and existing regression tools
+        run: cmake --build build --config Release --target StromclipScreenshot ProcessorTests DSPTests --parallel 3
+      - name: Existing DSP, processor and GUI checks
+        run: ctest --test-dir build -C Release --output-on-failure -V
+      - name: Capture actual editor with v1.0 presentation caption
+        shell: pwsh
+        run: |
+          & ./build/StromclipScreenshot_artefacts/Release/StromclipScreenshot.exe (Join-Path $PWD 'docs/presentation')
+          if ($LASTEXITCODE -ne 0) { throw 'Screenshot failed' }
+          python tools/prepare_presentation.py --record
+          if ($LASTEXITCODE -ne 0) { throw 'Screenshot provenance failed' }
+      - name: Commit only presentation images and provenance
+        shell: pwsh
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/presentation
+          $staged = @(git diff --cached --name-only)
+          if ($staged.Count -eq 0) { throw 'No presentation files staged' }
+          foreach ($path in $staged) {
+            if (-not $path.StartsWith('docs/presentation/')) { throw "Unexpected staged file: $path" }
+          }
+          git commit -m 'Native Windows presentation screenshots with v1.0 footer [skip ci]'
+          if ($LASTEXITCODE -ne 0) { throw 'Screenshot commit failed' }
+          git push origin "HEAD:${{ github.ref_name }}"
+          if ($LASTEXITCODE -ne 0) { throw 'Screenshot push failed' }

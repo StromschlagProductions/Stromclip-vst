@@ -1,4 +1,4 @@
-# LIVE SERIES · Designsystem 1.3 · Referenz Stromclip v1.0
+# LIVE SERIES · Designsystem 1.4 · Referenz Stromclip v1.0
 
 Verbindlich für **Stromclip, Stromvoice, Stromspacer und Stromfinal**. Plugin-Auswahl, Metadaten, Bundle-/Dateinamen und Downloads verwenden diese normale Schreibweise. Innerhalb des GUI darf der Produktname weiterhin als STROMCLIP, STROMVOICE, STROMSPACER bzw. STROMFINAL gesetzt werden. Bestehende technische IDs werden bei rein visuellen Änderungen niemals neu vergeben.
 
@@ -28,6 +28,14 @@ Stromclip 1.0: 660 × 660 statt 900 × 660 logische Pixel (26,7 % schmaler, glei
 Kopf bis y=132: unverändertes 85-px-Herstellerlogo links; goldenes audio-waveform-Symbol und 38-px-Produkttitel höher angeordnet und auf die vertikale Logomitte ausgerichtet. Rechts gut lesbarer Zero-Latency-Status. Kein redundanter Herstellertext oberhalb des Titels. Untertitel 14 px. Fußzeile nur LIVE SERIES, Produktversion und Format; keine zusätzliche Herstellernennung.
 
 Monitor y=144…378, darunter zwei Drehregler und rechts Clip Activity. Maximalwert und RESET y=580…625, Fußzeile ab y=631. Der Monitor benötigt keine volle Breitwanddarstellung. Eingang bleibt Graublau, Ausgang Grün, positive/negative Ceiling Gold. Bei niedriger Ceiling halten kurze goldene Hinweislinien die +/−-Zeichen getrennt und lesbar.
+
+## Verbindliche Versionsdarstellung in der Fußzeile
+
+Für **Stromclip, Stromvoice, Stromspacer und Stromfinal** steht vor der öffentlichen Versionsnummer immer ein kleines **v**, ohne Leerzeichen: **v1.0**. Entwicklungsversionen erhalten genau ein Leerzeichen und den Zusatz **DEV**: **v0.1 DEV**, **v0.2 DEV**. Stabile Versionen tragen keinen DEV-Zusatz.
+
+Die gemeinsamen Fußzeilenfelder lauten beispielsweise **LIVE SERIES · v0.1 DEV · VST3** oder **LIVE SERIES · v1.0 · VST3**. Bestehende Größen, Farben, Positionen und Ausrichtungen bleiben erhalten. Die technische Version (z. B. 1.0.0), Plugin-/Parameter-IDs und gespeicherte Zustände werden dadurch nicht geändert.
+
+Dieser Nachtrag gilt verbindlich ab dem Dokumentationsstand 1.4. Neue Produkte verwenden das Präfix von Anfang an. Beim Übernehmen des unveränderlichen Stromclip-v1.0-Quellstands dessen Versions-Caption ausdrücklich nach dieser Regel setzen; die bisherige unpräfixierte Caption nicht übernehmen. Für Stromclip entsteht allein deswegen kein neues offizielles Release. Das bereits ausgelieferte v1.0 bleibt unverändert und zeigt weiterhin 1.0. Aktuelle [Präsentationsaufnahmen](presentation/README.md) zeigen das gewünschte Präfix und sind entsprechend gekennzeichnet; die originalen Release-Aufnahmen bleiben historische Buildnachweise.
 
 ## Verbindliche Produktschrift
 

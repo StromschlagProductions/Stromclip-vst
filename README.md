@@ -5,7 +5,9 @@ ZERO LATENCY · INTELLIGENT PROCESSING · SIMPLE CONTROL
 
 Digitaler Hard Clipper für Windows x64 · VST3. **0 Samples tatsächliche und gemeldete Zusatzlatenz.** Die abgenommene Audioverarbeitung bleibt unverändert. Kompakte 660×660-Oberfläche, große Beschriftungen, stufenlos proportional skalierbar von 75–200 % und gespeicherte Fenstergröße. Logo, Produkttitel, Produktsymbol und Statusfeld liegen auf einer gemeinsamen Mittelachse.
 
-![Stromclip 1.0 – nativer Windows-Editor](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-100.png)
+![Stromclip – nativer Windows-Präsentationsstand mit Fußzeile v1.0](docs/presentation/Stromclip-v1.0-100.png)
+
+**Darstellungsstandard: LIVE SERIES · v1.0 · VST3.** Die Präsentationsaufnahmen zeigen den nativen Editor mit ausschließlich ergänztem v-Präfix in der Fußzeile. Das veröffentlichte Plugin v1.0 zeigt weiterhin 1.0; dafür wird kein neues offizielles Release erzeugt. [Herkunft der Aufnahmen](docs/presentation/README.md).
 
 ## Offizielle Downloads
 
@@ -15,7 +17,7 @@ Digitaler Hard Clipper für Windows x64 · VST3. **0 Samples tatsächliche und g
 - [SHA256-Prüfsummen](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/SHA256SUMS.txt)
 - [Testprotokoll](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-Testprotokoll.md) · [Geprüfter Buildstand](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-BUILDINFO.json)
 
-Maßgeblich ist der unveränderliche Tag [v1.0](https://github.com/StromschlagProductions/Stromclip-vst/tree/v1.0). Der administrative Standardbranch kann mit der derzeitigen Integration nicht geändert werden und enthält gegebenenfalls noch einen älteren Entwicklungsstand. Frühere Pakete und Entwicklungsbranches bleiben erhalten.
+Maßgeblich ist der unveränderliche Tag [v1.0](https://github.com/StromschlagProductions/Stromclip-vst/tree/v1.0). Der Standardbranch `release/1.0` enthält zusätzlich die aktuelle Präsentation und verbindliche Designnachträge. Frühere Pakete und Entwicklungsbranches bleiben erhalten.
 
 ## Installation und bestehende Projekte
 
@@ -34,11 +36,13 @@ Der Signalmonitor vergleicht den Eingang **nach INPUT GAIN, vor Clipping** mit d
 
 Kein Lookahead, Oversampling, Soft Clipping, Attack/Release oder automatischer Gain. **0 Samples tatsächliche und gemeldete Zusatzlatenz.** Neutrales Gain lässt Samples unterhalb der Ceiling bitgleich. Die Grenze betrifft Sample Peaks; rekonstruierte True Peaks können darüber liegen. Änderungen der Klangparameter gelten ohne Glättung ab dem nächsten Audioblock.
 
-## Echte Editor-Screenshots
+## Native Präsentationsaufnahmen mit v-Präfix
 
-[75 % / Minimum](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-75.png) · [100 % / Standard](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-100.png) · [125 %](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-125.png) · [150 %](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-150.png) · [200 % / Maximum](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-200.png) · [Standard mit 2× Pixeldichte](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-100-HiDPI.png).
+[75 % / Minimum](docs/presentation/Stromclip-v1.0-75.png) · [100 % / Standard](docs/presentation/Stromclip-v1.0-100.png) · [125 %](docs/presentation/Stromclip-v1.0-125.png) · [150 %](docs/presentation/Stromclip-v1.0-150.png) · [200 % / Maximum](docs/presentation/Stromclip-v1.0-200.png) · [Standard mit 2× Pixeldichte](docs/presentation/Stromclip-v1.0-100-HiDPI.png).
 
-Gerendert aus dem tatsächlichen nativen Windows-Release-Editor mit synthetischem Testsignal, Input +6 dB / Ceiling −6 dBFS. Keine nachgezeichneten Mockups. Weitere Produktbilder dürfen nur aus dem zugehörigen Editorstand entstehen.
+Neu aus dem tatsächlichen nativen Windows-Editor gerendert, mit genau einer temporären Caption-Korrektur gegenüber v1.0: 1.0 → v1.0. Synthetisches Testsignal, Input +6 dB / Ceiling −6 dBFS. Keine Bildretusche; keine neue Plugin-Binärdatei veröffentlicht. [Aufnahmen und Herkunft](docs/presentation/README.md).
+
+Die [originalen Aufnahmen des ausgelieferten Release-Builds](https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-100.png), Archive und Prüfsummen bleiben unverändert. Neue LIVE-SERIES-Produkte verwenden gemäß [Designsystem](docs/LIVE-SERIES-DESIGN.md#verbindliche-versionsdarstellung-in-der-fußzeile) von Anfang an **v0.1 DEV**, **v1.0** usw.
 
 ## Bauen und prüfen
 
