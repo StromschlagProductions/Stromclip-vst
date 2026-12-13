@@ -53,6 +53,9 @@ int main(){try{juce::ScopedJuceInitialiser_GUI gui;StromclipProcessor p;CHECK(p.
         std::unique_ptr<juce::AudioProcessorEditor> editor(p.createEditor());auto* actual=static_cast<StromclipEditor*>(editor.get());
         CHECK(editor->isResizable());CHECK(editor->resizableCorner!=nullptr);CHECK(editor->resizableCorner->isVisible());
         near(editor->getConstrainer()->getFixedAspectRatio(),1.0);
+        stromclip::Engine legacyAudio;legacyAudio.prepare(48000);
+        juce::AudioBuffer<float> signal(2,16),expected(2,16);juce::MidiBuffer guiMidi;
+        const float gainBefore=p.parameters.getRawParameterValue("inputGain")->load();
         for(int side:{495,528,660,731,825,990,1320}) {
             editor->setBoundsConstrained({0,0,side,side});CHECK(editor->getWidth()==side&&editor->getHeight()==side);
             near(actual->contentScale(),double(side)/660,1e-6);
@@ -60,6 +63,13 @@ int main(){try{juce::ScopedJuceInitialiser_GUI gui;StromclipProcessor p;CHECK(p.
                 set(p,"ceiling",db);
                 auto errors=actual->layoutProblems();if(!errors.isEmpty())std::cerr<<errors.joinIntoString("\n")<<'\n';CHECK(errors.isEmpty());
                 CHECK(editor->createComponentSnapshot(editor->getLocalBounds()).isValid());
+                CHECK(p.parameters.getRawParameterValue("inputGain")->load()==gainBefore);
+                for(int ch=0;ch<2;++ch)for(int i=0;i<16;++i)signal.setSample(ch,i,float(i-8)*0.25f);
+                expected.makeCopyOf(signal);
+                legacyAudio.process(expected.getArrayOfWritePointers(),2,16,gainBefore,p.parameters.getRawParameterValue("ceiling")->load());
+                allocations=0;track=true;p.processBlock(signal,guiMidi);track=false;CHECK(allocations==0);
+                for(int ch=0;ch<2;++ch)CHECK(std::memcmp(signal.getReadPointer(ch),expected.getReadPointer(ch),16*sizeof(float))==0);
+                CHECK(p.getLatencySamples()==0);
             }
         }
         editor->setSize(660,660);
@@ -73,12 +83,14 @@ int main(){try{juce::ScopedJuceInitialiser_GUI gui;StromclipProcessor p;CHECK(p.
         editor->setBoundsConstrained({0,0,900,740});CHECK(editor->getWidth()==editor->getHeight());
         editor->setBoundsConstrained({0,0,50,50});CHECK(editor->getWidth()==495);
         editor->setBoundsConstrained({0,0,4000,4000});CHECK(editor->getWidth()==1320);
-        editor->setSize(825,825);CHECK(p.editorSide()==825);
-        juce::MemoryBlock sized;p.getStateInformation(sized);restored.setStateInformation(sized.getData(),int(sized.getSize()));CHECK(restored.editorSide()==825);
+        editor->setSize(528,528);CHECK(p.editorSide()==528);
+        juce::MemoryBlock sized;p.getStateInformation(sized);restored.setStateInformation(sized.getData(),int(sized.getSize()));CHECK(restored.editorSide()==528);
         // Recall while the editor is open is applied on the GUI thread.
         p.rememberEditorSide(660);actual->refreshVisualisation();CHECK(editor->getWidth()==660);
+        p.setStateInformation(sized.getData(),int(sized.getSize()));actual->refreshVisualisation();CHECK(editor->getWidth()==528);
     }
-    p.rememberEditorSide(660);{std::unique_ptr<juce::AudioProcessorEditor> reopened(p.createEditor());CHECK(reopened->getWidth()==660);}
-    std::cout<<"PASS: GUI 495..1320, intermediate sizes, aspect ratio, visible grip and actual drag events, layout font metrics/overlaps, screen fitting, size recall, legacy 0.1 schema and parameter IDs\n";
+    {std::unique_ptr<juce::AudioProcessorEditor> reopened(p.createEditor());CHECK(reopened->getWidth()==528);}
+    {std::unique_ptr<juce::AudioProcessorEditor> recalled(restored.createEditor());CHECK(recalled->getWidth()==528);}
+    std::cout<<"PASS: GUI 495..1320, intermediate sizes, aspect ratio, visible grip and actual drag events, layout font metrics/overlaps, screen fitting, size recall, GUI-active bit-identical legacy audio, legacy 0.1 schema and parameter IDs\n";
     std::cout<<"PASS: processor float/double impulse latency, host latency, layouts, automation, state, invalid state, audio allocation, editor lifecycle\n";return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

@@ -20,7 +20,7 @@ Geprüfter nativer Build `{commit}` · [Windows-CI]({run}).
 | VST3-Prozessor-/Controller-CIDs, Hersteller-/Plugin-/Bundle-IDs | Gegen 0.1 identisch |
 | Parameter | Weiterhin nur inputGain / ceiling, IDs und Version-Hints 1 unverändert |
 | Fenstergröße und Proportionen | 495, 528, 660, 731, 825, 990, 1320 Pixel; feste Proportion 1:1, echte Griff-MouseDown/Drag/Up-Ereignisse, Zwischenwerte und Grenzen geprüft |
-| Speicherung und Wiederherstellung | GUI-Größe im Zustand, Wiederöffnen und Recall bei offenem Editor geprüft |
+| Speicherung und Wiederherstellung | Nichtstandardgröße 528 px über echten Zustands-Recall, Wiederöffnen und neue Prozessorinstanz geprüft |
 | Altes Zustandsschema 0.1 | Zwei Parameter ohne GUI-Attribute korrekt geladen; GUI fällt auf 660 zurück |
 | Beschriftungen / Layout | Echte Schriftmaße und sichtbare Grenzen auf Abschneiden und Überlappungen geprüft, Ceiling −24/−6/0 dBFS |
 | Screenshots | Echter Editor bei 75/100/125/150/200 %, zusätzlich Standardgröße mit 2× Pixeldichte |
@@ -31,7 +31,7 @@ Geprüfter nativer Build `{commit}` · [Windows-CI]({run}).
 
 `Source/Clipper.h`: SHA256 `{info['dsp_sha256']}` entspricht exakt der abgenommenen Version 0.1. Der tatsächliche Process-Wrapper wird zusätzlich gegen seinen ursprünglichen Text-Hash geprüft. GUI-Skalierung und UI-Zustand greifen nicht in die Signalverarbeitung ein.
 
-Die Engine prüft Impulse in 252 Konfigurationen (Float32/64, Mono/Stereo, 7 Sampleraten von 8 bis 384 kHz, 9 Blockgrößen von 1 bis 4096). Der echte Prozessor ergänzt 96 Konfigurationen bei 44,1/48/96/192 kHz und Blockgrößen von 1 bis 2048. Keine Impulsverschiebung. Alle bisherigen Tests für Ceiling beider Vorzeichen, Gain, bitgleiche neutrale Verarbeitung, ungültige Samples, Parameterwechsel, SPSC-Queue und normale C++-Audioallokationen bleiben aktiv.
+Die Engine prüft Impulse in 252 Konfigurationen (Float32/64, Mono/Stereo, 7 Sampleraten von 8 bis 384 kHz, 9 Blockgrößen von 1 bis 4096). Der echte Prozessor ergänzt 96 Konfigurationen bei 44,1/48/96/192 kHz und Blockgrößen von 1 bis 2048. Keine Impulsverschiebung. Alle bisherigen Tests für Ceiling beider Vorzeichen, Gain, bitgleiche neutrale Verarbeitung, ungültige Samples, Parameterwechsel, SPSC-Queue und normale C++-Audioallokationen bleiben aktiv. Zusätzlich ist der Ausgang bei geöffnetem und skaliertem GUI in allen getesteten Fenstergrößen bytegleich mit der unveränderten 0.1-Engine; keine normalen C++-Audioallokationen dabei.
 
 VST3-CIDs: `ABCDEF019182FAEB5374726D5374636C` und `ABCDEF011234ABCD5374726D5374636C`. Hersteller `Strm`, Plugin `Stcl`, Bundle-ID `audio.stromschlag.stromclip`, Zustandstyp `STROMCLIP_STATE`, Schema 1. Nur sichtbarer Produktname und Dateischreibweise ändern sich. Vor der Installation den bisherigen STROMCLIP.vst3-Ordner sichern/entfernen und den vollständigen neuen Stromclip.vst3-Ordner installieren; keine parallelen Kopien derselben Plugin-ID vorhalten.
 
