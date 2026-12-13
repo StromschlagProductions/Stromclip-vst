@@ -56,6 +56,8 @@ jobs:
           New-Item -ItemType Directory -Force package | Out-Null
           Copy-Item build/Stromclip_artefacts/Release/VST3/STROMCLIP.vst3 package/ -Recurse
           Copy-Item README.md,LICENSE,THIRD_PARTY.md package/
+          Copy-Item Assets package/ -Recurse
+          Copy-Item build/_deps/juce-src/LICENSE.md package/JUCE-LICENSE.md
           Copy-Item docs package/ -Recurse
           Copy-Item test-results.txt package/
           Copy-Item pluginval-logs package/ -Recurse

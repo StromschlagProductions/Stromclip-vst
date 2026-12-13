@@ -11,6 +11,14 @@ Das verstärkte Eingangssignal wird sampleweise auf die positive und negative Ce
 
 Die Anzeige vergleicht den Eingang **nach INPUT GAIN, vor Clipping** mit dem Ausgang. L/R werden als gemeinsame Min/Max-Hüllkurve dargestellt. Goldene Linien zeigen die aktuelle ±Ceiling, Clip Activity den höchsten Überhang im letzten Anzeigeintervall. MAX CLIP hält den stärksten Überhang seit Start bzw. RESET. Anzeigen beeinflussen das Audiosignal nicht.
 
+## DEV-Downloads
+
+- [Windows x64 VST3](https://raw.githubusercontent.com/StromschlagProductions/Stromclip-vst/dev/0.1/downloads/STROMCLIP-0.1-DEV-Windows-x64-VST3.zip)
+- [Vollständiger Quellcode einschließlich JUCE](https://raw.githubusercontent.com/StromschlagProductions/Stromclip-vst/dev/0.1/downloads/STROMCLIP-0.1-DEV-Source.zip)
+- [SHA256-Prüfsummen](downloads/SHA256SUMS.txt)
+
+Die Downloads sind Entwicklungspakete im Repository, keine offiziellen Releases. Der vollständige Quellcode gehört zum Binärpaket. Maßgeblich sind der in `docs/BUILDINFO.json` genannte native Build und das [Testprotokoll](docs/TESTPROTOKOLL.md).
+
 ## Installation und Benutzung
 
 1. `STROMCLIP-0.1-DEV-Windows-x64-VST3.zip` entpacken.
