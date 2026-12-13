@@ -37,3 +37,11 @@ Screenshots sind echte Komponenten-Renderings mit einem synthetischen Testsignal
 Der Benutzer bestätigt den erfolgreichen praktischen Studio-One-Pro-8-Test von **0.1 DEV**. Eine eigene zusätzliche manuelle Sitzung mit **0.2 DEV**, insbesondere Projekt-Wiedererkennung im Zielhost, wurde nicht durchgeführt. Technische Rückwärtskompatibilität ist über IDs und Legacy-Recall geprüft. Allokations-Hooks erfassen normale C++-Heapzugriffe, keine vollständigen Betriebssystemaufrufe. Keine True-Peak-Garantie.
 
 Keine offizielle Veröffentlichung, keine Release-Tags, keine Änderung der Homepage oder des bestehenden Bundles.
+
+## Abschließende Prüfung der DEV-Downloads
+
+Beide bereitgestellten Archive wurden erneut vollständig mit ZIP-CRC und den veröffentlichten SHA256-Prüfsummen geprüft. Das Windows-Archiv enthält die vollständige Stromclip.vst3-Struktur, Lizenzhinweise, Technik, Designsystem und sechs native GUI-Screenshots. Die Bilder haben die erwarteten Pixelmaße 495/660/825/990/1320 sowie 1320 für die 2×-Aufnahme der Standardgröße. Minimum, Standard und Maximum wurden zusätzlich visuell geprüft.
+
+Die PE-Datei ist AMD64 und bytegleich mit dem erfolgreich validierten nativen Windows-Build. VST3-Produktname Stromclip und beide alten CIDs sind im ausgelieferten Modul bestätigt. Das Begleitarchiv enthält den vollständigen JUCE-Quellbaum und die hashgleiche abgenommene DSP-Datei; frühere Binärdownloads werden nicht in neue Source-Archive eingebettet. Beide direkten Download-URLs antworteten mit HTTP 200. Native Abhängigkeiten ausschließlich Windows-Systembibliotheken, kein separates VC++-Redistributable.
+
+Aktueller DEV-Branch: dev/0.2. Der Repository-Standardbranch bleibt mangels administrativer Berechtigung der GitHub-Anbindung bei dev/0.1. Die verlinkten Downloads und Dokumente adressieren dev/0.2 ausdrücklich. Keine Releases oder Tags erzeugt; Homepage und bestehendes Bundle unverändert.

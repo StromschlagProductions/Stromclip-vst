@@ -1,5 +1,5 @@
 Started validating: /workspace/work/Stromclip-vst/build-linux/Stromclip_artefacts/Release/VST3/Stromclip.vst3
-Random seed: 0xba61db
+Random seed: 0xe7f4e2
 Validation started
 Strictness level: 8
 -----------------------------------------------------------------
