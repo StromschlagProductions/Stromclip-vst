@@ -1,0 +1,11 @@
+{
+  "product": "STROMCLIP",
+  "version": "0.1.0",
+  "channel": "DEV",
+  "commit": "be609164d58d76936894126e44e878b551233814",
+  "validation_run": "https://github.com/StromschlagProductions/Stromclip-vst/actions/runs/49139676968",
+  "platform": "Windows x64 VST3",
+  "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
+  "plugin_sha256": "84b9e1cc3a83767054750296f8cef6fb69f2cc63b9e1f3a16568c55170707c75",
+  "packaging_note": "Native CI binary unchanged; ISC and JUCE license notices added to the Windows ZIP."
+}
