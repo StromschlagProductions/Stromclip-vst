@@ -37,7 +37,7 @@ Die Engine prüft Impulse in 252 Konfigurationen (Float32/64, Mono/Stereo, 7 Sam
 - Zwei stabile Hostparameter, Mono-/Stereo-Busse, Ablehnung ungleicher Busse, Float32-/Float64-Verarbeitung, Zustand speichern und wiederherstellen, Ablehnung beschädigter bzw. unbekannter Zustände.
 - Keine normalen C++-Heapallokationen in den instrumentierten Audioaufrufen. Volle Visualisierungsqueue blockiert den Audiopfad nicht. SPSC-Stress mit parallelem Produzenten/Leser; wiederholtes Erzeugen und Zerstören des Editors.
 
-Diese Allokations-Hooks instrumentieren normale C++-Heapzugriffe, keine vollständigen Betriebssystemaufrufe. Das ist keine harte Echtzeitgarantie für ein Betriebssystem. Das Audioverfahren enthält keine Locks, Wartezyklen oder dynamischen Speicherzugriffe auf den Heap.
+Diese Allokations-Hooks instrumentieren normale C++-Heapzugriffe, keine vollständigen Betriebssystemaufrufe. Das ist keine harte Echtzeitgarantie für ein Betriebssystem. Das Audioverfahren enthält keine Locks, Wartezyklen oder Heapallokationen.
 
 ## Leistung und Grenzen
 

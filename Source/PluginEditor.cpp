@@ -51,12 +51,14 @@ void StromclipEditor::drawMonitor(juce::Graphics& g) {
         const float y=yFor(sign*threshold); const float dashes[]{5,5};g.drawDashedLine({plot.getX(),y,plot.getRight(),y},dashes,2,1.0f);
     }
     g.restoreState();
+    live::label(g,"+",{847,int(yFor(threshold))-8,15,16},11,live::gold,juce::Justification::centred);
+    live::label(g,"−",{847,int(yFor(-threshold))-8,15,16},11,live::gold,juce::Justification::centred);
     live::label(g,"SIGNAL MONITOR",{48,165,200,20},11,live::secondary,juce::Justification::centredLeft,true);
     live::label(g,"INPUT",{568,165,55,20},10,live::input);
     live::label(g,"OUTPUT",{637,165,62,20},10,live::signal);
     live::label(g,"CEILING",{714,165,80,20},10,live::gold);
     live::label(g,"PRE / POST CLIP  ·  L + R PEAK ENVELOPE",{49,363,500,17},10,live::secondary);
-    live::label(g,juce::String::fromUTF8("± ") + juce::String(ceiling.getValue(),1)+" dBFS",{657,363,184,17},10,live::gold,juce::Justification::centredRight);
+    live::label(g,juce::String("CEILING ") + juce::String(ceiling.getValue(),1)+" dBFS",{657,363,184,17},10,live::gold,juce::Justification::centredRight);
 }
 void StromclipEditor::paint(juce::Graphics& g) {
     g.fillAll(live::chassis);

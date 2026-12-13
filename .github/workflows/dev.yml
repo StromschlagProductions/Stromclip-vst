@@ -63,7 +63,7 @@ jobs:
           Expand-Archive source.zip -DestinationPath sources
           New-Item -ItemType Directory -Force sources/third_party | Out-Null
           Copy-Item build/_deps/juce-src sources/third_party/JUCE -Recurse
-          Copy-Item docs/STROMCLIP-0.1-DEV.png sources/docs/ -Force
+          Copy-Item docs/STROMCLIP-0.1-DEV.png,docs/TESTPROTOKOLL.md,docs/BUILDINFO.json sources/docs/ -Force
           Compress-Archive -Path sources/* -DestinationPath STROMCLIP-0.1-DEV-Source.zip
           Compress-Archive -Path package/* -DestinationPath STROMCLIP-0.1-DEV-Windows-x64-VST3.zip
           Get-FileHash STROMCLIP-0.1-DEV-Windows-x64-VST3.zip,STROMCLIP-0.1-DEV-Source.zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Set-Content SHA256SUMS.txt -Encoding ascii
