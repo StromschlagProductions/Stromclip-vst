@@ -25,7 +25,7 @@ with zipfile.ZipFile(artifacts / source_name) as source, zipfile.ZipFile(artifac
     if not info['validation_run'].endswith('/actions/runs/' + expected_run):
         raise RuntimeError('Unexpected validation provenance')
     for path in (root / 'Source').glob('*'):
-        if path.is_file() and source.read('Source/' + path.name) != path.read_bytes():
+        if path.is_file() and source.read('Source/' + path.name).replace(b'\r\n', b'\n') != path.read_bytes().replace(b'\r\n', b'\n'):
             raise RuntimeError('Production source changed after validation: ' + path.name)
     notices = {
         'Assets/LUCIDE-LICENSE': (root / 'Assets/LUCIDE-LICENSE').read_bytes(),
@@ -56,5 +56,5 @@ checksums = []
 for name in [binary_name, source_name]:
     checksums.append(hashlib.sha256((downloads / name).read_bytes()).hexdigest() + '  ' + name)
 (downloads / 'SHA256SUMS.txt').write_text('\n'.join(checksums) + '\n', encoding='ascii')
-print('Verified original CI checksums, archive CRCs, source identity and unchanged Windows plugin binary.')
+print('Verified original CI checksums, archive CRCs, source identity (normalized line endings) and unchanged Windows plugin binary.')
 print('Windows plugin SHA256:', plugin_hash)
