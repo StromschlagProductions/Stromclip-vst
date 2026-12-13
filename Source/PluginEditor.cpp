@@ -55,6 +55,7 @@ void StromclipEditor::timerCallback() {
     }
     if(processor.editorSide()!=std::min(getWidth(),getHeight())) {
         const int restored=fitRestoredSize(processor.editorSide());setSize(restored,restored);
+        processor.rememberEditorSide(restored);
     }
     stromclip::Frame frame;float peak=0;bool received=false;
     while(processor.engine.monitor.pop(frame)) {history[cursor]=frame;cursor=(cursor+1)%history.size();peak=std::max(peak,frame.activity);received=true;}

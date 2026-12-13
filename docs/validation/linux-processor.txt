@@ -14,18 +14,19 @@ test 1
 1: Working Directory: /workspace/work/Stromclip-vst/build-linux
 1: Test timeout computed to be: 1500
 1: PASS: float/double, 7 sample rates, 9 block sizes, mono/stereo, ceiling/gain/impulse/invalid/allocation/SPSC
-1: Impulse displacement: 0 samples (all cases). Stereo 60 s active DSP benchmark (including buffer copy): 8.99604 ms wall time
-1/2 Test #1: DSP ..............................   Passed    0.07 sec
+1: Impulse displacement: 0 samples (all cases). Stereo 60 s active DSP benchmark (including buffer copy): 9.74351 ms wall time
+1/2 Test #1: DSP ..............................   Passed    0.06 sec
 test 2
     Start 2: Processor
 
 2: Test command: /workspace/work/Stromclip-vst/build-linux/ProcessorTests_artefacts/Release/ProcessorTests
 2: Working Directory: /workspace/work/Stromclip-vst/build-linux
 2: Test timeout computed to be: 1500
+2: GUI work area: 0 0 1600 1000; fitted default 660; recall size 528
 2: PASS: GUI 495..1320, intermediate sizes, aspect ratio, visible grip and actual drag events, layout font metrics/overlaps, screen fitting, size recall, GUI-active bit-identical legacy audio, legacy 0.1 schema and parameter IDs
 2: PASS: processor float/double impulse latency, host latency, layouts, automation, state, invalid state, audio allocation, editor lifecycle
-2/2 Test #2: Processor ........................   Passed    0.24 sec
+2/2 Test #2: Processor ........................   Passed    0.34 sec
 
 100% tests passed out of 2
 
-Total Test time (real) =   0.30 sec
+Total Test time (real) =   0.40 sec

@@ -20,7 +20,7 @@ Geprüfter nativer Build `{commit}` · [Windows-CI]({run}).
 | VST3-Prozessor-/Controller-CIDs, Hersteller-/Plugin-/Bundle-IDs | Gegen 0.1 identisch |
 | Parameter | Weiterhin nur inputGain / ceiling, IDs und Version-Hints 1 unverändert |
 | Fenstergröße und Proportionen | 495, 528, 660, 731, 825, 990, 1320 Pixel; feste Proportion 1:1, echte Griff-MouseDown/Drag/Up-Ereignisse, Zwischenwerte und Grenzen geprüft |
-| Speicherung und Wiederherstellung | Nichtstandardgröße 528 px über echten Zustands-Recall, Wiederöffnen und neue Prozessorinstanz geprüft |
+| Speicherung und Wiederherstellung | Eine an die CI-Arbeitsfläche angepasste Nichtstandardgröße (max. 528 px) über echten Zustands-Recall, Wiederöffnen und neue Prozessorinstanz geprüft |
 | Altes Zustandsschema 0.1 | Zwei Parameter ohne GUI-Attribute korrekt geladen; GUI fällt auf 660 zurück |
 | Beschriftungen / Layout | Echte Schriftmaße und sichtbare Grenzen auf Abschneiden und Überlappungen geprüft, Ceiling −24/−6/0 dBFS |
 | Screenshots | Echter Editor bei 75/100/125/150/200 %, zusätzlich Standardgröße mit 2× Pixeldichte |
@@ -39,7 +39,7 @@ VST3-CIDs: `ABCDEF019182FAEB5374726D5374636C` und `ABCDEF011234ABCD5374726D53746
 
 660 × 660 statt 900 × 660: 26,7 % schmaler, Standardhöhe unverändert. Neu angeordnete Elemente, keine horizontale Stauchung. Funktionale Labels überwiegend 14–15 statt 10–12 px, numerische Reglerwerte 18 px, Reset 18 px. Skalierung 75–200 % und OS-/Host-HiDPI kombinierbar. Der Editor selbst behält die Host-Transformation; nur seine eigene Inhaltsfläche wird skaliert.
 
-Screenshots sind echte Komponenten-Renderings mit einem synthetischen Testsignal (+6 dB Input / −6 dBFS Ceiling). Sie zeigen keine reale Studio-One-Sitzung. Schrift- und Vektorelemente werden in Zielauflösung gezeichnet; die unveränderte Original-Logo-PNG behält ihre ursprüngliche Rasterauflösung. Screen-Fitting ist automatisiert für 1366×768, 1280×720 und 3840×2160 logische Arbeitsflächen geprüft. Ein tatsächlicher Monitorwechsel unter Studio One wurde nicht simuliert.
+Screenshots sind echte Komponenten-Renderings mit einem synthetischen Testsignal (+6 dB Input / −6 dBFS Ceiling). Sie zeigen keine reale Studio-One-Sitzung. Schrift- und Vektorelemente werden in Zielauflösung gezeichnet; die unveränderte Original-Logo-PNG behält ihre ursprüngliche Rasterauflösung. Screen-Fitting ist automatisiert für 1366×768, 1280×720 und 3840×2160 logische Arbeitsflächen geprüft. Zusätzlich besteht der vollständige lokale Prozessortest auf einer virtuellen Arbeitsfläche von 1024×540 mit auf 495 px angepasstem Standardfenster und Größen-Recall. Ein tatsächlicher Monitorwechsel unter Studio One wurde nicht simuliert.
 
 Der Benutzer bestätigt den erfolgreichen praktischen Studio-One-Pro-8-Test von **0.1 DEV**. Eine eigene zusätzliche manuelle Sitzung mit **0.2 DEV**, insbesondere Projekt-Wiedererkennung im Zielhost, wurde nicht durchgeführt. Technische Rückwärtskompatibilität ist über IDs und Legacy-Recall geprüft. Allokations-Hooks erfassen normale C++-Heapzugriffe, keine vollständigen Betriebssystemaufrufe. Keine True-Peak-Garantie.
 

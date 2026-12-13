@@ -1,0 +1,3 @@
+GUI work area: 0 0 1024 540; fitted default 495; recall size 495
+PASS: GUI 495..1320, intermediate sizes, aspect ratio, visible grip and actual drag events, layout font metrics/overlaps, screen fitting, size recall, GUI-active bit-identical legacy audio, legacy 0.1 schema and parameter IDs
+PASS: processor float/double impulse latency, host latency, layouts, automation, state, invalid state, audio allocation, editor lifecycle
