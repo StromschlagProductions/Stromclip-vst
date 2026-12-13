@@ -1,7 +1,27 @@
 {
   "product": "Stromclip",
   "version": "1.0.0",
+  "channel": "stable",
+  "commit": "1dbd5a908664a2178f76e49331c991c08dc03e85",
+  "validation_run": "https://github.com/StromschlagProductions/Stromclip-vst/actions/runs/49153845940",
+  "platform": "Windows x64 VST3",
+  "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
+  "dsp_sha256": "f0f2877dfba13ffa8a23be86083a43a1c9f53dc7d537f2acb60244c67ebbbd32",
+  "plugin_sha256": "502831b1327a08cee97adb1ff52d6671895874e5674a46e588220d8a2e51df1c",
+  "product_font": {
+    "family": "Selawik",
+    "style": "Bold",
+    "version": "1.01",
+    "embedded": true,
+    "fallback_enabled": false,
+    "sha256": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+    "license": "SIL-OFL-1.1"
+  },
+  "validated_jobs": [
+    "windows",
+    "linux-sanitizers",
+    "linux-native"
+  ],
   "release_tag": "v1.0",
-  "native_build_record": "https://github.com/StromschlagProductions/Stromclip-vst/releases/download/v1.0/Stromclip-v1.0-BUILDINFO.json",
-  "note": "The native CI record attached to the release contains the exact tested commit, validation run and hashes."
+  "archive_verification": "CRC, SHA256, PE AMD64, VST3 metadata/CIDs, source identity, frozen DSP and required licenses passed"
 }
