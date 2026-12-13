@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       build_run_id:
-        description: Validation run ID (prefix publish: only after visual review)
+        description: "Validation run ID (prefix publish: only after visual review)"
         required: true
         type: string
 permissions:
