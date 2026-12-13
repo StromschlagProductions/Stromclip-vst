@@ -1,4 +1,5 @@
 #include "PluginProcessor.h"
+#include "PluginEditor.h"
 #include "Test.h"
 #include <cstring>
 #include <cstdlib>
@@ -33,6 +34,51 @@ int main(){try{juce::ScopedJuceInitialiser_GUI gui;StromclipProcessor p;CHECK(p.
     auto xml=juce::AudioProcessor::getXmlFromBinary(state.getData(),int(state.getSize()));CHECK(xml!=nullptr);xml->setAttribute("schema",999);juce::MemoryBlock bad;juce::AudioProcessor::copyXmlToBinary(*xml,bad);restored.setStateInformation(bad.getData(),int(bad.getSize()));near(restored.parameters.getRawParameterValue("ceiling")->load(),-9.5,1e-4);
     auto mono=p.getBusesLayout();mono.inputBuses.set(0,juce::AudioChannelSet::mono());mono.outputBuses.set(0,juce::AudioChannelSet::stereo());CHECK(!p.checkBusesLayoutSupported(mono));
     p.setProcessingPrecision(juce::AudioProcessor::singlePrecision);p.prepareToPlay(48000,512);
-    for(int i=0;i<4;++i){std::unique_ptr<juce::AudioProcessorEditor> editor(p.createEditor());CHECK(editor&&editor->getWidth()==900&&editor->getHeight()==660);editor->createComponentSnapshot(editor->getLocalBounds());}
+    for(int i=0;i<4;++i){std::unique_ptr<juce::AudioProcessorEditor> editor(p.createEditor());CHECK(editor&&editor->getWidth()==660&&editor->getHeight()==660);editor->createComponentSnapshot(editor->getLocalBounds());}
+    CHECK(p.getName()=="Stromclip");
+    CHECK(p.parameters.getParameter("inputGain")->getParameterID()=="inputGain");
+    CHECK(p.parameters.getParameter("ceiling")->getParameterID()=="ceiling");
+    CHECK(p.parameters.getParameter("inputGain")->getVersionHint()==1);
+    CHECK(p.parameters.getParameter("ceiling")->getVersionHint()==1);
+    // Legacy 0.1 schema: same root/IDs/parameter values, no GUI-size properties.
+    auto legacy=juce::AudioProcessor::getXmlFromBinary(state.getData(),int(state.getSize()));
+    legacy->removeAttribute("uiW");legacy->removeAttribute("uiH");
+    juce::MemoryBlock legacyBytes;juce::AudioProcessor::copyXmlToBinary(*legacy,legacyBytes);
+    restored.rememberEditorSide(825);restored.setStateInformation(legacyBytes.getData(),int(legacyBytes.getSize()));
+    CHECK(restored.editorSide()==660);near(restored.parameters.getRawParameterValue("inputGain")->load(),7.25,1e-4);
+    CHECK(live::EditorGeometry::fitToScreen(1320,1366,768)==704);
+    CHECK(live::EditorGeometry::fitToScreen(1320,3840,2160)==1320);
+    CHECK(live::EditorGeometry::fitToScreen(660,1280,720)==656);
+    {
+        std::unique_ptr<juce::AudioProcessorEditor> editor(p.createEditor());auto* actual=static_cast<StromclipEditor*>(editor.get());
+        CHECK(editor->isResizable());CHECK(editor->resizableCorner!=nullptr);CHECK(editor->resizableCorner->isVisible());
+        near(editor->getConstrainer()->getFixedAspectRatio(),1.0);
+        for(int side:{495,528,660,731,825,990,1320}) {
+            editor->setBoundsConstrained({0,0,side,side});CHECK(editor->getWidth()==side&&editor->getHeight()==side);
+            near(actual->contentScale(),double(side)/660,1e-6);
+            for(float db:{-24.f,-6.f,0.f}) {
+                set(p,"ceiling",db);
+                auto errors=actual->layoutProblems();if(!errors.isEmpty())std::cerr<<errors.joinIntoString("\n")<<'\n';CHECK(errors.isEmpty());
+                CHECK(editor->createComponentSnapshot(editor->getLocalBounds()).isValid());
+            }
+        }
+        editor->setSize(660,660);
+        auto* grip=editor->resizableCorner.get();const auto time=juce::Time::getCurrentTime();
+        const auto source=juce::Desktop::getInstance().getMainMouseSource();
+        juce::MouseEvent down(source,{5,5},juce::ModifierKeys::leftButtonModifier,1,0,0,0,0,grip,grip,time,{5,5},time,1,false);
+        juce::MouseEvent drag(source,{128,128},juce::ModifierKeys::leftButtonModifier,1,0,0,0,0,grip,grip,time,{5,5},time,1,true);
+        auto* eventTarget=static_cast<juce::Component*>(grip);
+        eventTarget->mouseDown(down);eventTarget->mouseDrag(drag);eventTarget->mouseUp(drag);
+        CHECK(editor->getWidth()==783&&editor->getHeight()==783);CHECK(p.editorSide()==783);
+        editor->setBoundsConstrained({0,0,900,740});CHECK(editor->getWidth()==editor->getHeight());
+        editor->setBoundsConstrained({0,0,50,50});CHECK(editor->getWidth()==495);
+        editor->setBoundsConstrained({0,0,4000,4000});CHECK(editor->getWidth()==1320);
+        editor->setSize(825,825);CHECK(p.editorSide()==825);
+        juce::MemoryBlock sized;p.getStateInformation(sized);restored.setStateInformation(sized.getData(),int(sized.getSize()));CHECK(restored.editorSide()==825);
+        // Recall while the editor is open is applied on the GUI thread.
+        p.rememberEditorSide(660);actual->refreshVisualisation();CHECK(editor->getWidth()==660);
+    }
+    p.rememberEditorSide(660);{std::unique_ptr<juce::AudioProcessorEditor> reopened(p.createEditor());CHECK(reopened->getWidth()==660);}
+    std::cout<<"PASS: GUI 495..1320, intermediate sizes, aspect ratio, visible grip and actual drag events, layout font metrics/overlaps, screen fitting, size recall, legacy 0.1 schema and parameter IDs\n";
     std::cout<<"PASS: processor float/double impulse latency, host latency, layouts, automation, state, invalid state, audio allocation, editor lifecycle\n";return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

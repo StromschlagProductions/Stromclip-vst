@@ -1,4 +1,4 @@
-# Technische Dokumentation · STROMCLIP 0.1 DEV
+# Technische Dokumentation · Stromclip 0.2 DEV
 
 ## Signalweg und Genauigkeit
 
@@ -24,8 +24,19 @@ Clip Activity ist der größte logarithmische Überhang vor der Begrenzung im le
 
 Gleiche Ein-/Ausgangsbusse, ausschließlich Mono oder Stereo. Kein MIDI, kein Sidechain, keine zusätzlichen Klangparameter. Stabile Parameter-IDs `inputGain` und `ceiling`, Versionshinweis 1. Hersteller-ID `Strm`, Plugin-ID `Stcl`, Bundle-ID `audio.stromschlag.stromclip`. Hostseitiger Bypass liegt außerhalb der aktiven Clipping-Verarbeitung und kann unbeschnittenes Audio durchlassen.
 
-Der JUCE-APVTS-Zustand verwendet `STROMCLIP_STATE` und Schema 1. Vor dem Recall werden Typ, Länge, Schema und Vollständigkeit sowie endliche, zulässige Parameterwerte geprüft. Beschädigter/unbekannter Zustand lässt den aktuellen Klangzustand erhalten. Maximum und Verlauf werden nicht gespeichert. Speichern/Recall erfolgen über den Hostzustand; während `processBlock` wird kein XML verarbeitet.
+Der JUCE-APVTS-Zustand verwendet `STROMCLIP_STATE` und Schema 1. Vor dem Recall werden Typ, Länge, Schema und Vollständigkeit sowie endliche, zulässige Parameterwerte geprüft. Beschädigter/unbekannter Zustand lässt den aktuellen Klangzustand erhalten. Fensterbreite und -höhe werden als uiW/uiH außerhalb der Klangparameter gespeichert. Beide folgen dem festen Seitenverhältnis 1:1. Alte Zustände ohne Größenattribute verwenden 660 × 660. Ungültige UI-Größen fallen auf den Standard zurück oder werden begrenzt. Maximum und Verlauf werden nicht gespeichert. Speichern/Recall erfolgen über den Hostzustand; während `processBlock` wird kein XML verarbeitet.
 
 ## Plattformen
 
 C++17/JUCE 8.0.9, Windows x64 VST3 als erstes Ziel. Statische MSVC-Laufzeit. Quellarchitektur und DSP sind auf Linux/macOS ausgelegt; ausgelieferte DEV-Binärdatei ist ausschließlich Windows. Portierung bedeutet zusätzliche native Builds und Hosttests, keine andere DSP-Logik.
+
+
+## GUI-Skalierung und Wiederherstellung (0.2)
+
+Standard 660 × 660 logische Pixel, zulässige Skalierung 75–200 % (495–1320). Ein sichtbarer goldgrauer JUCE-Resize-Griff verändert die Größe kontinuierlich. Der Bounds-Constrainer hält das Seitenverhältnis 1:1. Alle eigenen grafischen Elemente und Eingabekomponenten liegen auf einer 660er-Inhaltsfläche, die gemeinsam mit einem gleichmäßigen AffineTransform skaliert wird. Die Host-/HiDPI-Transformation des Editors bleibt unangetastet. Der native Resize-Griff bleibt als gut treffbares Host-Bedienelement in logischer Standardgröße.
+
+Die UI-Größe wird atomar im Prozessor gehalten und beim Speichern als Nichtparameterzustand serialisiert. Größenänderungen melden dem Host eine Nichtparameteränderung. Beim Wiederöffnen und bei Recall wird die gespeicherte Größe unter Berücksichtigung der aktuellen logischen Bildschirmarbeitsfläche restauriert. 64 Pixel Reserve berücksichtigen Hostrahmen und Bildschirmleisten. Das Mindestmaß bleibt 495 Pixel; bei noch kleineren Arbeitsflächen wird keine vollständige Sichtbarkeit zugesichert. Der GUI-Timer berücksichtigt bei einem tatsächlichen Editor-Peer auch Änderungen der Bildschirmarbeitsfläche und überträgt einen während der Wiedergabe geladenen Größenwert auf den Message-Thread; der Audio-Callback liest keinerlei UI-Größen.
+
+Die Entwicklung orientiert sich an Gale/Tumult (skalierte Inhaltsfläche, fester Aspekt, UI-Größe im Zustand). Der Bereich beginnt hier bei 75 % statt 50 %, um die bereits kritisierte Kleinschrift nicht unnötig weiter zu verkleinern; das Maximum beträgt 200 %. Alle Schriften und Vektorelemente werden in Zielauflösung gezeichnet. Nur das unveränderte Herstellerlogo bleibt an seine ursprüngliche Rasterauflösung gebunden.
+
+Der Produktname lautet für Host, VST3-Metadaten und Dateien Stromclip. Der gestalterische GUI-Titel STROMCLIP bleibt bestehen. Manufacturer Strm, Plugin Stcl, Bundle-ID, beide VST3-CIDs, Parameter-IDs und Schema 1 bleiben unverändert. tools/check_compatibility.py schützt den alten DSP- und Audio-Wrapper-Stand und die ursprüngliche Logo-Datei gegen versehentliche Änderungen.

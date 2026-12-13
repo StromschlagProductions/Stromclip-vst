@@ -28,7 +28,7 @@ else()
 endif()
 juce_add_binary_data(StromclipAssets SOURCES Assets/stromschlag-logo.png)
 juce_add_plugin(Stromclip COMPANY_NAME "Stromschlag Audio" BUNDLE_ID "audio.stromschlag.stromclip"
-    PLUGIN_MANUFACTURER_CODE Strm PLUGIN_CODE Stcl FORMATS VST3 PRODUCT_NAME "STROMCLIP"
+    PLUGIN_MANUFACTURER_CODE Strm PLUGIN_CODE Stcl FORMATS VST3 PRODUCT_NAME "Stromclip"
     IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE NEEDS_MIDI_OUTPUT FALSE IS_MIDI_EFFECT FALSE
     VST3_CATEGORIES Fx Dynamics COPY_PLUGIN_AFTER_BUILD FALSE)
 target_sources(Stromclip PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)

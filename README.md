@@ -1,47 +1,57 @@
-# STROMCLIP 0.1 DEV
+# Stromclip 0.2 DEV
 
 **Stromschlag Audio · LIVE SERIES**  
 ZERO LATENCY · INTELLIGENT PROCESSING · SIMPLE CONTROL
 
-Ein eigenständiger digitaler Hard Clipper für Live-Musik, Moderation, Gesang und Monitoring. Windows x64 · VST3. Genau zwei automatisierbare Parameter: **INPUT GAIN −24…+24 dB** und **CEILING −24…0 dBFS**, beide standardmäßig 0 dB.
+Digitaler Hard Clipper für Windows x64 · VST3. Die Audioverarbeitung aus 0.1 ist funktional abgenommen und **unverändert**. Neu in 0.2: 26,7 % schmaleres Standardfenster, größere Beschriftungen, freies proportionales Vergrößern und Verkleinern am sichtbaren Resize-Griff und gespeicherte Fenstergröße. Der Name in DAW, VST3 und Download lautet **Stromclip**; der gestalterische GUI-Titel bleibt STROMCLIP.
 
-![Echte Plugin-Oberfläche](docs/STROMCLIP-0.1-DEV.png)
-
-Das verstärkte Eingangssignal wird sampleweise auf die positive und negative Ceiling begrenzt. Ohne Lookahead, Oversampling, Soft Clipping, Attack/Release oder automatische Lautheitskorrektur. Unterhalb der Grenze bleibt das Signal bei 0 dB Input Gain bitgleich. **0 Samples tatsächliche Zusatzlatenz und 0 Samples Host-Meldung.** Die Grenze betrifft digitale Sample Peaks; rekonstruierte True Peaks können darüber liegen. Starkes Hard Clipping erzeugt die dafür typischen Oberwellen und kann hörbar verzerren.
-
-Die Anzeige vergleicht den Eingang **nach INPUT GAIN, vor Clipping** mit dem Ausgang. L/R werden als gemeinsame Min/Max-Hüllkurve dargestellt. Goldene Linien zeigen die aktuelle ±Ceiling, Clip Activity den höchsten Überhang im letzten Anzeigeintervall. MAX CLIP hält den stärksten Überhang seit Start bzw. RESET. Anzeigen beeinflussen das Audiosignal nicht.
+![Stromclip – Standardgröße](docs/Stromclip-0.2-DEV-100.png)
 
 ## DEV-Downloads
 
-- [Windows x64 VST3](https://raw.githubusercontent.com/StromschlagProductions/Stromclip-vst/dev/0.1/downloads/STROMCLIP-0.1-DEV-Windows-x64-VST3.zip)
-- [Vollständiger Quellcode einschließlich JUCE](https://raw.githubusercontent.com/StromschlagProductions/Stromclip-vst/dev/0.1/downloads/STROMCLIP-0.1-DEV-Source.zip)
+- [Windows x64 VST3](https://raw.githubusercontent.com/StromschlagProductions/Stromclip-vst/dev/0.2/downloads/Stromclip-0.2-DEV-Windows-x64-VST3.zip)
+- [Vollständiger Quellcode inklusive JUCE](https://raw.githubusercontent.com/StromschlagProductions/Stromclip-vst/dev/0.2/downloads/Stromclip-0.2-DEV-Source.zip)
 - [SHA256-Prüfsummen](downloads/SHA256SUMS.txt)
 
-Die Downloads sind Entwicklungspakete im Repository, keine offiziellen Releases. Der vollständige Quellcode gehört zum Binärpaket. Maßgeblich sind der in `docs/BUILDINFO.json` genannte native Build und das [Testprotokoll](docs/TESTPROTOKOLL.md).
+Entwicklungspakete im Repository, keine offiziellen Releases. Die ältere 0.1 bleibt im bisherigen Branch und als Download erhalten. [Buildstand](docs/BUILDINFO.json) · [Testprotokoll](docs/TESTPROTOKOLL.md).
 
-## Installation und Benutzung
+## Installation und bestehende Projekte
 
-1. `STROMCLIP-0.1-DEV-Windows-x64-VST3.zip` entpacken.
-2. Den vollständigen Ordner `STROMCLIP.vst3` nach `C:\Program Files\Common Files\VST3\` kopieren. Der Ordner enthält `Contents\x86_64-win\STROMCLIP.vst3` und Ressourcen. Nicht nur die innere Binärdatei kopieren.
-3. Studio One Pro 8 neu starten bzw. Plugins neu einlesen. Unter **Stromschlag Audio → STROMCLIP** als Insert auf einer Mono- oder Stereospur einsetzen.
-4. Zunächst Input Gain bei 0 dB lassen und die Ceiling einstellen. Input Gain bei Bedarf erhöhen. Doppelklick auf einen Regler setzt ihn auf 0 dB; Zahlenfelder sind editierbar.
-5. RESET löscht nur den Maximalwert. Host-Automation und Projekt-Recall speichern beide Klangparameter. Der Peak-Speicher ist flüchtig.
+1. Studio One schließen. Den bisherigen vollständigen Ordner **STROMCLIP.vst3** unter `C:\Program Files\Common Files\VST3\` sichern und entfernen. Unter Windows unterscheiden sich die Namen nur durch Groß-/Kleinschreibung; keine parallelen Kopien derselben Plugin-ID installieren.
+2. Neues ZIP entpacken und den gesamten Ordner **Stromclip.vst3** nach `C:\Program Files\Common Files\VST3\` kopieren. Die innere Datei `Contents\x86_64-win\Stromclip.vst3` allein reicht nicht aus.
+3. Studio One Pro 8 starten und Plugins bei Bedarf neu einlesen. Auswahl: **Stromschlag Audio → Stromclip**.
+4. Bestehende Instanzen verwenden dieselben Hersteller-/Plugin-/VST3- und Parameter-IDs. Alte Zustände ohne Fenstergröße bleiben ladbar; die neue Oberfläche startet dann mit 660 × 660 Pixeln. Bestehende Projekte vor einem Upgrade wie üblich sichern.
 
-Der Signalmonitor skaliert linear auf ±1,6; größere Eingangspeaks liegen außerhalb des Fensters. Aktivitätswerte werden unabhängig davon berechnet. Bei gestoppter Wiedergabe zeigt die Aktivitätsanzeige 0, MAX bleibt erhalten.
+## Bedienung und Skalierung
+
+Genau zwei Klangparameter: **INPUT GAIN −24…+24 dB**, **CEILING −24…0 dBFS**, beide standardmäßig 0 dB. Zahlenfelder sind editierbar; Doppelklick setzt den Regler auf 0 dB. RESET löscht nur den flüchtigen Maximalwert.
+
+Der Resize-Griff rechts unten erlaubt kontinuierliche, proportionale Skalierung von 75 bis 200 % (495–1320 logische Pixel). Die Standardhöhe bleibt 660 Pixel, die Breite sinkt von 900 auf 660. Das gesamte Layout einschließlich Schriften und Reglern skaliert gemeinsam. Die letzte Größe bleibt beim Wiederöffnen erhalten und wird im Plugin-Zustand des DAW-Projekts gespeichert. Auf kleineren Bildschirmen wird eine restaurierte Größe passend begrenzt. OS-/Host-HiDPI wird zusätzlich berücksichtigt.
+
+Der Signalmonitor vergleicht den Eingang **nach INPUT GAIN, vor Clipping** mit dem begrenzten Ausgang. L/R werden als gemeinsame Min/Max-Hüllkurve dargestellt. Goldene ±Ceiling-Linien, aktuelle Clip-Aktivität in dB oberhalb der Ceiling und MAX CLIP bleiben funktional wie in 0.1. Die lineare Darstellung zeigt ±1,6; größere Eingangspeaks liegen außerhalb des Fensters. Numerische Aktivitätswerte werden davon unabhängig berechnet.
+
+Kein Lookahead, Oversampling, Soft Clipping, Attack/Release oder automatischer Gain. **0 Samples tatsächliche und gemeldete Zusatzlatenz.** Neutrales Gain lässt Samples unterhalb der Ceiling bitgleich. Die Grenze betrifft Sample Peaks; rekonstruierte True Peaks können darüber liegen. Änderungen der Klangparameter gelten ohne Glättung ab dem nächsten Audioblock.
+
+## Echte Editor-Screenshots
+
+[75 % / Minimum](docs/Stromclip-0.2-DEV-75.png) · [100 % / Standard](docs/Stromclip-0.2-DEV-100.png) · [125 %](docs/Stromclip-0.2-DEV-125.png) · [150 %](docs/Stromclip-0.2-DEV-150.png) · [200 % / Maximum](docs/Stromclip-0.2-DEV-200.png) · [Standard mit 2× Pixeldichte](docs/Stromclip-0.2-DEV-100-HiDPI.png).
+
+Gerendert aus dem tatsächlichen Plugin-Editor, synthetisches Testsignal, Input +6 dB / Ceiling −6 dBFS. Keine nachgezeichneten Mockups.
 
 ## Bauen und prüfen
 
-CMake ≥3.22, C++17, unter Windows Visual Studio 2022/2026 mit C++ Desktop-Workload:
+CMake ≥3.22, C++17; Windows: Visual Studio mit C++ Desktop-Workload.
 
 ```sh
 cmake -S . -B build -A x64
 cmake --build build --config Release --parallel 3
 ctest --test-dir build -C Release --output-on-failure -V
+python tools/check_compatibility.py build/Stromclip_artefacts/Release/VST3/Stromclip.vst3/Contents/Resources/moduleinfo.json
 ```
 
-JUCE 8.0.9 wird auf einen festen Commit gepinnt geladen; optional `-DSTROMCLIP_JUCE_PATH=/pfad/zu/JUCE`. Ergebnis: `build/Stromclip_artefacts/Release/VST3/STROMCLIP.vst3`. Die Windows-Laufzeit wird statisch eingebunden. Keine zusätzliche Klangbibliothek.
+JUCE 8.0.9 ist auf Commit und Archivhash gepinnt. Das Quellpaket enthält JUCE und baut ohne weiteren Framework-Download. Optional `-DSTROMCLIP_JUCE_PATH=/pfad/zu/JUCE`. Ergebnis: `build/Stromclip_artefacts/Release/VST3/Stromclip.vst3`. Statische MSVC-Laufzeit, kein separates VC++-Redistributable.
 
-Portable Tests ohne JUCE:
+Portable DSP-Prüfung ohne JUCE:
 
 ```sh
 cmake -S . -B build-dsp -DAUDIO_DSP_ONLY=ON -DCMAKE_BUILD_TYPE=Release
@@ -49,8 +59,8 @@ cmake --build build-dsp
 ctest --test-dir build-dsp --output-on-failure -V
 ```
 
-Die CI erstellt ausschließlich DEV-Artefakte, niemals Releases, Tags oder Homepage-Änderungen. Sie prüft DSP, echten JUCE-Prozessor und pluginval Strictness 8 und rendert den Screenshot aus dem echten Editor.
+CI: nativer Windows-Build, DSP-/Prozessor-/GUI-Tests, pluginval Strictness 8, sechs echte GUI-Aufnahmen und separate Linux-Sanitizer-Tests. Kompatibilitätsprüfung schützt den abgenommenen DSP, Audio-Wrapper, Original-Logo und die alten IDs. DEV-Paketierung erzeugt keine Releases oder Tags.
 
-Technik: [Architektur](docs/TECHNIK.md) · [Designsystem](docs/LIVE-SERIES-DESIGN.md) · [Testprotokoll](docs/TESTPROTOKOLL.md) · [Projektgrundlagen](docs/GRUNDLAGEN.md) · [Lizenzhinweise](THIRD_PARTY.md).
+[Technik](docs/TECHNIK.md) · [LIVE SERIES Designsystem 1.1](docs/LIVE-SERIES-DESIGN.md) · [Grundlagen](docs/GRUNDLAGEN.md) · [Lizenzhinweise](THIRD_PARTY.md).
 
-0.1 DEV ist ein Entwicklungspaket. Studio One Pro 8 und reale Audiohardware müssen ergänzend im Zielstudio geprüft werden. Keine offizielle Veröffentlichung und keine Bundle-Integration.
+0.1 wurde nach Rückmeldung des Auftraggebers erfolgreich in Studio One Pro 8 praktisch getestet. Für 0.2 werden die automatisierten Nachweise gesondert dokumentiert; eine eigene zusätzliche Studio-One-Sitzung wird nicht behauptet. Keine Homepage- oder Bundle-Änderung.

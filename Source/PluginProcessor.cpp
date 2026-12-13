@@ -26,6 +26,9 @@ void StromclipProcessor::processBlock(juce::AudioBuffer<double>& b,juce::MidiBuf
 juce::AudioProcessorEditor* StromclipProcessor::createEditor() { return new StromclipEditor(*this); }
 void StromclipProcessor::getStateInformation(juce::MemoryBlock& b) {
     auto state=parameters.copyState(); state.setProperty("schema",1,nullptr);
+    const int side=editorSide();
+    state.setProperty("uiW",side,nullptr);
+    state.setProperty("uiH",side,nullptr);
     if(auto xml=state.createXml()) copyXmlToBinary(*xml,b);
 }
 void StromclipProcessor::setStateInformation(const void* data,int bytes) {
@@ -42,6 +45,10 @@ void StromclipProcessor::setStateInformation(const void* data,int bytes) {
         if(id=="inputGain") { if(hasInput||value < -24 || value > 24) return; hasInput=true; }
         else if(id=="ceiling") { if(hasCeiling||value < -24 || value > 0) return; hasCeiling=true; }
     }
-    if(hasInput&&hasCeiling) parameters.replaceState(state);
+    if(hasInput&&hasCeiling) {
+        parameters.replaceState(state);
+        const int saved=static_cast<int>(state.getProperty("uiW",live::EditorGeometry::base));
+        uiSide.store(saved>0?live::EditorGeometry::limit(saved):live::EditorGeometry::base,std::memory_order_relaxed);
+    }
 }
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new StromclipProcessor(); }

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       build_run_id:
-        description: Successful STROMCLIP DEV validation run
+        description: Successful Stromclip DEV validation run
         required: true
         type: string
 permissions:
@@ -16,10 +16,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: dev/0.1
+          ref: dev/0.2
       - uses: actions/download-artifact@v4
         with:
-          name: STROMCLIP-0.1-DEV-Windows-x64
+          name: Stromclip-0.2-DEV-Windows-x64
           run-id: ${{ inputs.build_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: work-artifact
@@ -33,5 +33,5 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add downloads docs
           git diff --cached --quiet && exit 0
-          git commit -m 'STROMCLIP 0.1 DEV downloads and native Windows validation [skip ci]'
-          git push origin HEAD:dev/0.1
+          git commit -m 'Stromclip 0.2 DEV downloads and native Windows validation [skip ci]'
+          git push origin HEAD:dev/0.2

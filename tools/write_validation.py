@@ -1,49 +1,47 @@
-"""Called only after successful native tests and pluginval in the Windows job."""
-import json
-import os
-import pathlib
-import subprocess
+"""Run after successful Windows native, compatibility and pluginval checks."""
+import hashlib,json,os,pathlib,subprocess
+root=pathlib.Path(__file__).resolve().parents[1]
+commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+run='https://github.com/'+os.environ.get('GITHUB_REPOSITORY','StromschlagProductions/Stromclip-vst')+'/actions/runs/'+os.environ['GITHUB_RUN_ID']
+info={'product':'Stromclip','version':'0.2.0','channel':'DEV','commit':commit,'validation_run':run,'platform':'Windows x64 VST3','juce_commit':'f72bad64d29715216226685810c5196bd0d79d77','dsp_sha256':hashlib.sha256((root/'Source/Clipper.h').read_bytes().replace(b'\r\n',b'\n')).hexdigest()}
+(root/'docs/BUILDINFO.json').write_text(json.dumps(info,indent=2)+'\n',encoding='utf-8')
+(root/'docs/TESTPROTOKOLL.md').write_text(f'''# Testprotokoll · Stromclip 0.2 DEV
 
-root = pathlib.Path(__file__).resolve().parents[1]
-commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
-run = os.environ.get('GITHUB_SERVER_URL', 'https://github.com') + '/' + os.environ.get('GITHUB_REPOSITORY', 'StromschlagProductions/Stromclip-vst') + '/actions/runs/' + os.environ['GITHUB_RUN_ID']
-info = {'product': 'STROMCLIP', 'version': '0.1.0', 'channel': 'DEV', 'commit': commit, 'validation_run': run, 'platform': 'Windows x64 VST3', 'juce_commit': 'f72bad64d29715216226685810c5196bd0d79d77'}
-(root / 'docs' / 'BUILDINFO.json').write_text(json.dumps(info, indent=2) + '\n', encoding='utf-8')
-(root / 'docs' / 'TESTPROTOKOLL.md').write_text(f'''# Testprotokoll · STROMCLIP 0.1 DEV
-
-Geprüfter Build: `{commit}`. [Nativer Windows-CI-Lauf]({run}).
+Geprüfter nativer Build `{commit}` · [Windows-CI]({run}).
 
 | Prüfung | Ergebnis |
 |---|---|
-| Nativer Windows-x64-VST3-Release-Build | Erfolgreich, MSVC; Hersteller und Version geprüft |
-| Windows-DSP- und echte JUCE-Prozessortests | 2/2 bestanden; vollständige Ausgabe in `test-results.txt` |
-| Windows-pluginval 1.0.4 Strictness 8 | Vollständig beendet, Exitcode 0, abschließendes SUCCESS; keine Fehlerzeilen |
-| Echter Windows-GUI-Screenshot | Aus dem Editor und realem DSP erzeugt; synthetisches Testsignal, Input +6 dB / Ceiling −6 dBFS |
-| Linux-DSP mit ASan/UBSan | CI bestanden; ergänzender lokaler Lauf bestanden |
-| Vollständiger lokaler Linux-JUCE-/VST3-Release-Build | Erfolgreich; DSP-/Prozessortests 2/2 bestanden |
-| Linux-pluginval 1.0.4 Strictness 8 | Exitcode 0, abschließendes SUCCESS, keine Fehlerzeilen; Protokoll in `docs/validation/` |
-| Manuelle Studio-One-Pro-8-Sitzung / reale Audiohardware | Noch nicht durchgeführt |
+| Nativer Windows-x64-VST3-Release-Build | Erfolgreich, Produkt und Bundle heißen Stromclip |
+| DSP- und echte JUCE-Prozessortests | 2/2 bestanden, inklusive neuer GUI-/Recall-Prüfungen; `test-results.txt` |
+| Windows-pluginval 1.0.4 Strictness 8 | Vollständig beendet, Exitcode 0, abschließendes SUCCESS, keine Fehlerzeilen |
+| Tatsächliche und gemeldete Zusatzlatenz | 0 Samples; Impulspositionen erhalten, Hostmeldung 0, Tail 0 |
+| Abgenommene DSP-Engine und Audio-Wrapper | Gegen 0.1 unverändert, Hash-Prüfung bestanden |
+| Ursprüngliches Logo | Hashgleich mit 0.1 |
+| VST3-Prozessor-/Controller-CIDs, Hersteller-/Plugin-/Bundle-IDs | Gegen 0.1 identisch |
+| Parameter | Weiterhin nur inputGain / ceiling, IDs und Version-Hints 1 unverändert |
+| Fenstergröße und Proportionen | 495, 528, 660, 731, 825, 990, 1320 Pixel; feste Proportion 1:1, echte Griff-MouseDown/Drag/Up-Ereignisse, Zwischenwerte und Grenzen geprüft |
+| Speicherung und Wiederherstellung | GUI-Größe im Zustand, Wiederöffnen und Recall bei offenem Editor geprüft |
+| Altes Zustandsschema 0.1 | Zwei Parameter ohne GUI-Attribute korrekt geladen; GUI fällt auf 660 zurück |
+| Beschriftungen / Layout | Echte Schriftmaße und sichtbare Grenzen auf Abschneiden und Überlappungen geprüft, Ceiling −24/−6/0 dBFS |
+| Screenshots | Echter Editor bei 75/100/125/150/200 %, zusätzlich Standardgröße mit 2× Pixeldichte |
+| Bildschirm-/DPI-Verhalten | Logische JUCE-Koordinaten, proportionale Inhalts-Transformation; restaurierte Größe auf Arbeitsfläche begrenzt |
+| Linux ASan/UBSan | Separater CI-Lauf; Rohprotokolle und Status im verlinkten Workflow |
 
-## Tatsächliche und gemeldete Latenz
+## Unveränderte Audioverarbeitung und Kompatibilität
 
-Die Engine prüft Impulse in 252 Konfigurationen (Float32/64, Mono/Stereo, 7 Sampleraten von 8 bis 384 kHz, 9 Blockgrößen von 1 bis 4096). Der echte JUCE-Prozessor prüft weitere 96 Konfigurationen (Float32/64, Mono/Stereo, 44,1/48/96/192 kHz, 6 Blockgrößen von 1 bis 2048). Die Impulsposition bleibt jeweils erhalten; andere Samplepositionen bleiben 0. Gemessene zusätzliche Verschiebung: **0 Samples**. Die getrennte Hostabfrage liefert **0 Samples**, Tail **0 s**. Geräte- und Hostlatenz sind keine Plugin-Zusatzlatenz.
+`Source/Clipper.h`: SHA256 `{info['dsp_sha256']}` entspricht exakt der abgenommenen Version 0.1. Der tatsächliche Process-Wrapper wird zusätzlich gegen seinen ursprünglichen Text-Hash geprüft. GUI-Skalierung und UI-Zustand greifen nicht in die Signalverarbeitung ein.
 
-## DSP, Zustand und Echtzeitverhalten
+Die Engine prüft Impulse in 252 Konfigurationen (Float32/64, Mono/Stereo, 7 Sampleraten von 8 bis 384 kHz, 9 Blockgrößen von 1 bis 4096). Der echte Prozessor ergänzt 96 Konfigurationen bei 44,1/48/96/192 kHz und Blockgrößen von 1 bis 2048. Keine Impulsverschiebung. Alle bisherigen Tests für Ceiling beider Vorzeichen, Gain, bitgleiche neutrale Verarbeitung, ungültige Samples, Parameterwechsel, SPSC-Queue und normale C++-Audioallokationen bleiben aktiv.
 
-- Exakte Einhaltung der positiven und negativen Sample-Ceiling, einschließlich Rundung, bei Gain −24/−6/0/+6/+24 dB und Ceiling −24/−12,37/−6/0 dBFS.
-- Bitgleiche neutrale Verarbeitung, inklusive negativem Nullwert und Subnormalwerten; identische Ausgabe bei anderer Blockaufteilung.
-- Parameterwechsel während der Blockfolge; Aktivität bleibt bei einem Parameterwechsel innerhalb eines Monitorfensters korrekt.
-- NaN/±Inf-Eingänge werden stumm; endliche Extremwerte bleiben begrenzt, auch bei Float64-Zwischenüberlauf. Ungültige Engine-Parameter fallen robust zurück.
-- Zwei stabile Hostparameter, Mono-/Stereo-Busse, Ablehnung ungleicher Busse, Float32-/Float64-Verarbeitung, Zustand speichern und wiederherstellen, Ablehnung beschädigter bzw. unbekannter Zustände.
-- Keine normalen C++-Heapallokationen in den instrumentierten Audioaufrufen. Volle Visualisierungsqueue blockiert den Audiopfad nicht. SPSC-Stress mit parallelem Produzenten/Leser; wiederholtes Erzeugen und Zerstören des Editors.
+VST3-CIDs: `ABCDEF019182FAEB5374726D5374636C` und `ABCDEF011234ABCD5374726D5374636C`. Hersteller `Strm`, Plugin `Stcl`, Bundle-ID `audio.stromschlag.stromclip`, Zustandstyp `STROMCLIP_STATE`, Schema 1. Nur sichtbarer Produktname und Dateischreibweise ändern sich. Vor der Installation den bisherigen STROMCLIP.vst3-Ordner sichern/entfernen und den vollständigen neuen Stromclip.vst3-Ordner installieren; keine parallelen Kopien derselben Plugin-ID vorhalten.
 
-Diese Allokations-Hooks instrumentieren normale C++-Heapzugriffe, keine vollständigen Betriebssystemaufrufe. Das ist keine harte Echtzeitgarantie für ein Betriebssystem. Das Audioverfahren enthält keine Locks, Wartezyklen oder Heapallokationen.
+## GUI und Grenzen der Prüfungen
 
-## Leistung und Grenzen
+660 × 660 statt 900 × 660: 26,7 % schmaler, Standardhöhe unverändert. Neu angeordnete Elemente, keine horizontale Stauchung. Funktionale Labels überwiegend 14–15 statt 10–12 px, numerische Reglerwerte 18 px, Reset 18 px. Skalierung 75–200 % und OS-/Host-HiDPI kombinierbar. Der Editor selbst behält die Host-Transformation; nur seine eigene Inhaltsfläche wird skaliert.
 
-Ein lokaler GCC-14-Release-Test verarbeitete 60 s aktives Float32-Stereosignal bei 48 kHz / 512 Samples mit +6 dB Gain / −6 dBFS Ceiling in etwa 13 ms Wandzeit einschließlich Eingangspufferkopien, bei geschlossenem Editor. Einzelmessung auf dem Cloud-Rechner; keine Leistungszusage für den Studio-One-Rechner. Detailwerte stehen in den Protokollen. GUI-Arbeit läuft getrennt vom Audio.
+Screenshots sind echte Komponenten-Renderings mit einem synthetischen Testsignal (+6 dB Input / −6 dBFS Ceiling). Sie zeigen keine reale Studio-One-Sitzung. Schrift- und Vektorelemente werden in Zielauflösung gezeichnet; die unveränderte Original-Logo-PNG behält ihre ursprüngliche Rasterauflösung. Screen-Fitting ist automatisiert für 1366×768, 1280×720 und 3840×2160 logische Arbeitsflächen geprüft. Ein tatsächlicher Monitorwechsel unter Studio One wurde nicht simuliert.
 
-Keine manuelle Hörprüfung, keine reale ASIO-Messung, keine bestätigte Studio-One-Pro-8-Kompatibilität aus einer echten Sitzung. Sample Peaks sind begrenzt, rekonstruierte True Peaks nicht garantiert. Harte Kennlinie und abrupte Automation können hörbare Oberwellen bzw. Sprünge erzeugen.
+Der Benutzer bestätigt den erfolgreichen praktischen Studio-One-Pro-8-Test von **0.1 DEV**. Eine eigene zusätzliche manuelle Sitzung mit **0.2 DEV**, insbesondere Projekt-Wiedererkennung im Zielhost, wurde nicht durchgeführt. Technische Rückwärtskompatibilität ist über IDs und Legacy-Recall geprüft. Allokations-Hooks erfassen normale C++-Heapzugriffe, keine vollständigen Betriebssystemaufrufe. Keine True-Peak-Garantie.
 
-Die Source-Dateien und das Designsystem sind Bestandteil des Begleitarchivs. Keine offizielle Veröffentlichung, kein Release-Tag, keine Bundle- oder Homepage-Änderung.
-''', encoding='utf-8')
+Keine offizielle Veröffentlichung, keine Release-Tags, keine Änderung der Homepage oder des bestehenden Bundles.
+''',encoding='utf-8')

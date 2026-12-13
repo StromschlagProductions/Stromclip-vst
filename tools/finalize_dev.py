@@ -15,8 +15,8 @@ for line in (artifacts / 'SHA256SUMS.txt').read_text(encoding='ascii').splitline
     if hashlib.sha256((artifacts / filename).read_bytes()).hexdigest() != digest:
         raise RuntimeError('Original CI checksum mismatch: ' + filename)
 
-binary_name = 'STROMCLIP-0.1-DEV-Windows-x64-VST3.zip'
-source_name = 'STROMCLIP-0.1-DEV-Source.zip'
+binary_name = 'Stromclip-0.2-DEV-Windows-x64-VST3.zip'
+source_name = 'Stromclip-0.2-DEV-Source.zip'
 downloads = root / 'downloads'
 downloads.mkdir(exist_ok=True)
 with zipfile.ZipFile(artifacts / source_name) as source, zipfile.ZipFile(artifacts / binary_name) as binary:
@@ -38,9 +38,12 @@ with zipfile.ZipFile(artifacts / source_name) as source, zipfile.ZipFile(artifac
                 output.writestr(copy.copy(entry), binary.read(entry.filename))
         for name, data in notices.items():
             output.writestr(name, data)
-    for name in ['TESTPROTOKOLL.md', 'BUILDINFO.json', 'STROMCLIP-0.1-DEV.png']:
+    for name in ['TESTPROTOKOLL.md', 'BUILDINFO.json', 'screenshots.json']:
         (root / 'docs' / name).write_bytes(binary.read('docs/' + name))
-    plugin_path = 'STROMCLIP.vst3/Contents/x86_64-win/STROMCLIP.vst3'
+    for name in binary.namelist():
+        if name.startswith('docs/Stromclip-0.2-DEV-') and name.endswith('.png'):
+            (root/name).write_bytes(binary.read(name))
+    plugin_path = 'Stromclip.vst3/Contents/x86_64-win/Stromclip.vst3'
     plugin_hash = hashlib.sha256(binary.read(plugin_path)).hexdigest()
     with zipfile.ZipFile(downloads / binary_name) as result:
         if result.testzip():

@@ -1,4 +1,4 @@
-name: STROMCLIP DEV validation
+name: Stromclip DEV validation
 on:
   push:
   pull_request:
@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Verify frozen DSP and stable identity
+        run: python tools/check_compatibility.py
       - name: Configure Windows x64
         run: cmake -S . -B build -A x64
       - name: Build
@@ -34,7 +36,7 @@ jobs:
           Expand-Archive pluginval.zip -DestinationPath pluginval
           New-Item -ItemType Directory -Force pluginval-logs | Out-Null
           $logs = (Resolve-Path pluginval-logs).Path
-          $bundle = (Resolve-Path build/Stromclip_artefacts/Release/VST3/STROMCLIP.vst3).Path
+          $bundle = (Resolve-Path build/Stromclip_artefacts/Release/VST3/Stromclip.vst3).Path
           $process = Start-Process -FilePath (Resolve-Path pluginval/pluginval.exe).Path -ArgumentList @('--strictness-level','8','--output-dir',('"'+$logs+'"'),'--validate',('"'+$bundle+'"')) -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$logs/stdout.txt" -RedirectStandardError "$logs/stderr.txt"
           $combined = (Get-ChildItem $logs -Filter *.txt | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
           Write-Output $combined
@@ -44,17 +46,19 @@ jobs:
       - name: Verify native VST3 metadata
         shell: pwsh
         run: |
-          $bundle = "build/Stromclip_artefacts/Release/VST3/STROMCLIP.vst3"
+          $bundle = "build/Stromclip_artefacts/Release/VST3/Stromclip.vst3"
           $metadata = Get-Content "$bundle/Contents/Resources/moduleinfo.json" -Raw | ConvertFrom-Json
-          if ($metadata.Version -ne "0.1.0" -or $metadata.'Factory Info'.Vendor -ne "Stromschlag Audio") { throw "Unexpected metadata" }
-          if (-not (Test-Path "$bundle/Contents/x86_64-win/STROMCLIP.vst3")) { throw "Windows x64 binary missing" }
+          if ($metadata.Version -ne "0.2.0" -or $metadata.'Factory Info'.Vendor -ne "Stromschlag Audio") { throw "Unexpected metadata" }
+          if (-not (Test-Path "$bundle/Contents/x86_64-win/Stromclip.vst3")) { throw "Windows x64 binary missing" }
+          python tools/check_compatibility.py "$bundle/Contents/Resources/moduleinfo.json"
+          if ($LASTEXITCODE -ne 0) { throw "Compatibility gate failed" }
       - name: Write measured validation report
         run: python tools/write_validation.py
       - name: Package development download
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force package | Out-Null
-          Copy-Item build/Stromclip_artefacts/Release/VST3/STROMCLIP.vst3 package/ -Recurse
+          Copy-Item build/Stromclip_artefacts/Release/VST3/Stromclip.vst3 package/ -Recurse
           Copy-Item README.md,LICENSE,THIRD_PARTY.md package/
           Copy-Item Assets package/ -Recurse
           Copy-Item build/_deps/juce-src/LICENSE.md package/JUCE-LICENSE.md
@@ -65,27 +69,29 @@ jobs:
           Expand-Archive source.zip -DestinationPath sources
           New-Item -ItemType Directory -Force sources/third_party | Out-Null
           Copy-Item build/_deps/juce-src sources/third_party/JUCE -Recurse
-          Copy-Item docs/STROMCLIP-0.1-DEV.png,docs/TESTPROTOKOLL.md,docs/BUILDINFO.json sources/docs/ -Force
-          Compress-Archive -Path sources/* -DestinationPath STROMCLIP-0.1-DEV-Source.zip
-          Compress-Archive -Path package/* -DestinationPath STROMCLIP-0.1-DEV-Windows-x64-VST3.zip
-          Get-FileHash STROMCLIP-0.1-DEV-Windows-x64-VST3.zip,STROMCLIP-0.1-DEV-Source.zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Set-Content SHA256SUMS.txt -Encoding ascii
+          Copy-Item docs/Stromclip-0.2-DEV-*.png,docs/screenshots.json,docs/TESTPROTOKOLL.md,docs/BUILDINFO.json sources/docs/ -Force
+          Compress-Archive -Path sources/* -DestinationPath Stromclip-0.2-DEV-Source.zip
+          Compress-Archive -Path package/* -DestinationPath Stromclip-0.2-DEV-Windows-x64-VST3.zip
+          Get-FileHash Stromclip-0.2-DEV-Windows-x64-VST3.zip,Stromclip-0.2-DEV-Source.zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Set-Content SHA256SUMS.txt -Encoding ascii
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: STROMCLIP-0.1-DEV-Windows-x64
+          name: Stromclip-0.2-DEV-Windows-x64
           path: |
-            STROMCLIP-0.1-DEV-Windows-x64-VST3.zip
-            STROMCLIP-0.1-DEV-Source.zip
+            Stromclip-0.2-DEV-Windows-x64-VST3.zip
+            Stromclip-0.2-DEV-Source.zip
             SHA256SUMS.txt
             test-results.txt
             pluginval-logs/
-            docs/STROMCLIP-0.1-DEV.png
+            docs/Stromclip-0.2-DEV-*.png
+            docs/screenshots.json
           if-no-files-found: warn
   linux-sanitizers:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tools/check_compatibility.py
       - run: cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
       - run: cmake --build build --parallel 2
       - run: ctest --test-dir build --output-on-failure -V

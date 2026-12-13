@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "images": [
+    "Stromclip-0.2-DEV-75.png",
+    "Stromclip-0.2-DEV-100.png",
+    "Stromclip-0.2-DEV-125.png",
+    "Stromclip-0.2-DEV-150.png",
+    "Stromclip-0.2-DEV-200.png"
+  ],
+  "hidpi": "Stromclip-0.2-DEV-100-HiDPI.png"
+}
