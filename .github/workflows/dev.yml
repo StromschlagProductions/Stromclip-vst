@@ -48,6 +48,8 @@ jobs:
           $metadata = Get-Content "$bundle/Contents/Resources/moduleinfo.json" -Raw | ConvertFrom-Json
           if ($metadata.Version -ne "0.1.0" -or $metadata.'Factory Info'.Vendor -ne "Stromschlag Audio") { throw "Unexpected metadata" }
           if (-not (Test-Path "$bundle/Contents/x86_64-win/STROMCLIP.vst3")) { throw "Windows x64 binary missing" }
+      - name: Write measured validation report
+        run: python tools/write_validation.py
       - name: Package development download
         shell: pwsh
         run: |

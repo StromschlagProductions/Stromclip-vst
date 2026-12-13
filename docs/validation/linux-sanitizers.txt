@@ -1,0 +1,22 @@
+UpdateCTestConfiguration  from :/workspace/work/Stromclip-vst/build-sanitize/DartConfiguration.tcl
+Parse Config file:/workspace/work/Stromclip-vst/build-sanitize/DartConfiguration.tcl
+Test project /workspace/work/Stromclip-vst/build-sanitize
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: DSP
+
+1: Test command: /workspace/work/Stromclip-vst/build-sanitize/DSPTests
+1: Working Directory: /workspace/work/Stromclip-vst/build-sanitize
+1: Test timeout computed to be: 1500
+1: PASS: float/double, 7 sample rates, 9 block sizes, mono/stereo, ceiling/gain/impulse/invalid/allocation/SPSC
+1: Impulse displacement: 0 samples (all cases). Stereo 60 s active DSP benchmark (including buffer copy): 53.9154 ms wall time
+1/1 Test #1: DSP ..............................   Passed    0.33 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.33 sec
