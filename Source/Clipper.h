@@ -23,10 +23,9 @@ template<class T> T safeCeiling(double value) noexcept {
     if (static_cast<double>(limit) > value) limit = std::nextafter(limit,T(0));
     return limit;
 }
-template<class T> T clip(T sample, const Settings& s, double& pre) noexcept {
+template<class T> T clip(T sample, const Settings& s, double& pre, T limit) noexcept {
     // Invalid source values are deliberately silenced, before multiplication.
     pre = std::isfinite(sample) ? static_cast<double>(sample)*s.gain : 0.0;
-    const T limit = safeCeiling<T>(s.ceiling);
     if (!std::isfinite(pre)) return std::signbit(pre) ? -limit : limit;
     // Keep neutral in-range samples bit-identical, including signed zero/subnormals.
     if (s.gain == 1.0 && std::abs(sample) <= limit) return sample;
@@ -63,6 +62,7 @@ public:
     float maximum() const noexcept { return held.load(std::memory_order_relaxed); }
     template<class T> void process(T* const* channels,int channelCount,int samples,float gainDb,float ceilingDb) noexcept {
         const Settings settings(gainDb,ceilingDb);
+        const T limit=safeCeiling<T>(settings.ceiling);
         const bool display=monitor.enabled.load(std::memory_order_relaxed);
         if(resetRequested.exchange(false,std::memory_order_relaxed)) heldAudio=0;
         double peak=0;
@@ -75,7 +75,7 @@ public:
                 double pre=0;
                 const T source=channels[c][i];
                 const double rawMagnitude=std::isfinite(source)?std::abs(static_cast<double>(source)):0.0;
-                const T out=clip(source,settings,pre);
+                const T out=clip(source,settings,pre,limit);
                 channels[c][i]=out;
                 peak=std::max(peak,rawMagnitude);
                 if(display) {
@@ -85,8 +85,9 @@ public:
                     envelopePeak=std::max(envelopePeak,rawMagnitude);
                 }
             }
-            if(display && ++count>=stride) { aggregate.activity=activityDb(envelopePeak); monitor.push(aggregate); aggregate={}; envelopePeak=0; count=0; }
+            if(display && ++count>=stride) { aggregate.activity=std::max(aggregate.activity,activityDb(envelopePeak)); monitor.push(aggregate); aggregate={}; envelopePeak=0; count=0; }
         }
+        if(display) { aggregate.activity=std::max(aggregate.activity,activityDb(envelopePeak)); envelopePeak=0; }
         heldAudio=std::max(heldAudio,activityDb(peak));
         held.store(heldAudio,std::memory_order_relaxed);
         if(!display) { aggregate={}; envelopePeak=0; count=0; }
