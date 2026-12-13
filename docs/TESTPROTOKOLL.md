@@ -35,3 +35,9 @@ Ein lokaler GCC-14-Release-Test verarbeitete 60 s aktives Float32-Stereosignal b
 Keine manuelle Hörprüfung, keine reale ASIO-Messung, keine bestätigte Studio-One-Pro-8-Kompatibilität aus einer echten Sitzung. Sample Peaks sind begrenzt, rekonstruierte True Peaks nicht garantiert. Harte Kennlinie und abrupte Automation können hörbare Oberwellen bzw. Sprünge erzeugen.
 
 Die Source-Dateien und das Designsystem sind Bestandteil des Begleitarchivs. Keine offizielle Veröffentlichung, kein Release-Tag, keine Bundle- oder Homepage-Änderung.
+
+## Prüfung der ausgelieferten DEV-Downloads
+
+Beide ZIP-Archive wurden nach der Bereitstellung erneut mit CRC und den veröffentlichten SHA256-Prüfsummen geprüft. Pflichtdateien, vollständiger JUCE-Quellbaum, Designsystem, Screenshot und Installationsdokumentation sind vorhanden. Das Windows-Archiv enthält die ISC- und JUCE-Lizenzhinweise zusätzlich direkt im Binärpaket. Die native Plugin-Datei ist gegenüber dem erfolgreichen Windows-Prüflauf bytegleich (SHA256 siehe `BUILDINFO.json`); PE-Maschinentyp AMD64 bestätigt. Die Importtabelle benötigt ausschließlich Windows-Systembibliotheken, kein separates VC++-Redistributable. Beide direkten Download-URLs antworteten mit HTTP 200.
+
+Die abschließenden Repository-Änderungen betreffen Verpackung, Downloads und Dokumentation; der geprüfte Produktionscode bleibt der unter `BUILDINFO.json` ausgewiesene Stand. Zum Abschluss existieren keine Releases und keine Tags.
