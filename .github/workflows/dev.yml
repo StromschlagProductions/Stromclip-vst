@@ -1,0 +1,70 @@
+name: STROMCLIP DEV validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure Windows x64
+        run: cmake -S . -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release --parallel 3
+      - name: DSP and real processor regression tests
+        run: ctest --test-dir build -C Release --output-on-failure -V --output-log test-results.txt
+      - name: Capture actual editor
+        shell: pwsh
+        run: |
+          & ./build/StromclipScreenshot_artefacts/Release/StromclipScreenshot.exe (Join-Path $PWD 'docs')
+          if ($LASTEXITCODE -ne 0) { throw 'Screenshot failed' }
+      - name: Validate VST3 with pluginval strictness 8
+        shell: pwsh
+        timeout-minutes: 12
+        run: |
+          curl.exe -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip
+          if ((Get-FileHash pluginval.zip -Algorithm SHA256).Hash.ToLower() -ne 'c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab') { throw 'pluginval checksum mismatch' }
+          Expand-Archive pluginval.zip -DestinationPath pluginval
+          New-Item -ItemType Directory -Force pluginval-logs | Out-Null
+          $logs = (Resolve-Path pluginval-logs).Path
+          $bundle = (Resolve-Path build/Stromclip_artefacts/Release/VST3/STROMCLIP.vst3).Path
+          $process = Start-Process -FilePath (Resolve-Path pluginval/pluginval.exe).Path -ArgumentList @('--strictness-level','8','--output-dir',('"'+$logs+'"'),'--validate',('"'+$bundle+'"')) -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$logs/stdout.txt" -RedirectStandardError "$logs/stderr.txt"
+          $combined = (Get-ChildItem $logs -Filter *.txt | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
+          Write-Output $combined
+          if ($process.ExitCode -ne 0) { throw "pluginval exit $($process.ExitCode)" }
+          if ($combined -match '(?m)(FAILED!!|^\s*\*{3} FAILED|^\s*FAILURE\s*$|!!! Test \d+ failed)') { throw 'pluginval reported failure' }
+          if ($combined -notmatch '(?m)^SUCCESS\s*$') { throw 'pluginval did not confirm SUCCESS' }
+      - name: Package development download
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force package | Out-Null
+          Copy-Item build/Stromclip_artefacts/Release/VST3/STROMCLIP.vst3 package/ -Recurse
+          Copy-Item README.md,LICENSE,THIRD_PARTY.md package/
+          Copy-Item docs package/ -Recurse
+          Copy-Item test-results.txt package/
+          Copy-Item pluginval-logs package/ -Recurse
+          Compress-Archive -Path package/* -DestinationPath STROMCLIP-0.1-DEV-Windows-x64-VST3.zip
+          (Get-FileHash STROMCLIP-0.1-DEV-Windows-x64-VST3.zip -Algorithm SHA256).Hash.ToLower() | Out-File SHA256.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: STROMCLIP-0.1-DEV-Windows-x64
+          path: |
+            STROMCLIP-0.1-DEV-Windows-x64-VST3.zip
+            SHA256.txt
+            test-results.txt
+            pluginval-logs/
+            docs/STROMCLIP-0.1-DEV.png
+          if-no-files-found: warn
+  linux-sanitizers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+      - run: cmake --build build --parallel 2
+      - run: ctest --test-dir build --output-on-failure -V

@@ -1,0 +1,10 @@
+# Lizenzen und Herkunft
+
+- Neuer STROMCLIP-Quellcode: AGPL-3.0, siehe `LICENSE`. Das gesamte Plugin wird in dieser DEV-Fassung unter AGPL-3.0 bereitgestellt.
+- JUCE 8.0.9, juce-framework/JUCE, Commit `f72bad64d29715216226685810c5196bd0d79d77`: AGPLv3/commercial nach den beiliegenden JUCE-Lizenzbedingungen; für diese Fassung wird die AGPLv3-Option verwendet. Vollständige Bedingungen im unveränderten JUCE-Quellbaum `LICENSE.md` und `modules/juce_core/juce_core.h`. Der Build lädt diesen festen Quellstand; das Quellpaket enthält ihn zusätzlich in `third_party/JUCE`.
+- VST3-Schnittstelle und SDK im JUCE-Quellbaum: Steinberg Media Technologies, dortige GPLv3-Lizenzhinweise unverändert. VST ist eine Marke der Steinberg Media Technologies GmbH.
+- Produktsymbol nach Lucide `audio-waveform`: Lucide Contributors, ISC. Vollständiger Lizenztext einschließlich Feather-Herkunft in `Assets/LUCIDE-LICENSE`. Die Linien werden nativ gezeichnet; keine Laufzeit-Iconbibliothek.
+- Originales Stromschlag-Audio-Logo: unveränderte Ressource aus StromschlagProductions/Gale-vst, Commit und Pfad siehe `docs/GRUNDLAGEN.md`. Markenrechte verbleiben beim Rechteinhaber; keine eigenständige Freigabe der Marke durch die Code-Lizenz.
+- Kein GVST-/GClip-Code oder sonstiger proprietärer DSP-Quellcode übernommen.
+
+Die Open-Source-Lizenztexte der mit JUCE eingebundenen Komponenten verbleiben vollständig im mitgelieferten Quellbaum. Für Änderungen und Rebuilds siehe README. Source-Archiv und Windows-Binärpaket gehören zum selben DEV-Stand.
