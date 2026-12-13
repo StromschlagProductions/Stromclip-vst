@@ -1,0 +1,57 @@
+{
+  "purpose": "presentation only; not a new official plugin release",
+  "footer": "LIVE SERIES · v1.0 · VST3",
+  "base_release_tag": "v1.0",
+  "base_release_commit": "1dbd5a908664a2178f76e49331c991c08dc03e85",
+  "presentation_source_commit": "fbfcd2d6768e1ffb29c5fcff51b49c78efd687ad",
+  "capture": "actual native Windows x64 JUCE editor, no image retouching",
+  "caption_override": {
+    "from": "1.0",
+    "to": "v1.0",
+    "file": "Source/PluginEditor.cpp",
+    "original_source_sha256": "4a6ba1f84363886b3e05b517ca7f6f716927ce15fd56d9014a201514fdec06e2",
+    "rendered_source_sha256": "2c7d56ff8920f0878b133869a93f8ce855cdd5b06868fe99f1af671ab3e86494"
+  },
+  "production_source_changed": false,
+  "product_binary_published": false,
+  "checks": "existing DSP, processor and GUI tests passed",
+  "workflow_run": "https://github.com/StromschlagProductions/Stromclip-vst/actions/runs/49156884106",
+  "images": [
+    {
+      "path": "Stromclip-v1.0-75.png",
+      "width": 495,
+      "height": 495,
+      "sha256": "5cdd7e6dce42118def6a7195e6422a0fe8d02eaf1aef75e0e94905743f71007a"
+    },
+    {
+      "path": "Stromclip-v1.0-100.png",
+      "width": 660,
+      "height": 660,
+      "sha256": "8d04764086678202073d3455807f5b73774e5173347d485ca8a116baa9eca961"
+    },
+    {
+      "path": "Stromclip-v1.0-125.png",
+      "width": 825,
+      "height": 825,
+      "sha256": "2fa50ed8edc3f3fb71f1c06ee97eba6026bd8cf346eeba02a15734d86e61080e"
+    },
+    {
+      "path": "Stromclip-v1.0-150.png",
+      "width": 990,
+      "height": 990,
+      "sha256": "9856c5bbf356f9b4914a36f2a5b767043cdb447de23b6599da5651f9e0f1cd29"
+    },
+    {
+      "path": "Stromclip-v1.0-200.png",
+      "width": 1320,
+      "height": 1320,
+      "sha256": "ce05ba6836867bd9f3fcc055cf4bf1ae50bce615de466296bd190fc0f37dee88"
+    },
+    {
+      "path": "Stromclip-v1.0-100-HiDPI.png",
+      "width": 1320,
+      "height": 1320,
+      "sha256": "73f3bcc0144768c1bb90b9254adbca6a1f693dcad14adaff58da647184692e87"
+    }
+  ]
+}
